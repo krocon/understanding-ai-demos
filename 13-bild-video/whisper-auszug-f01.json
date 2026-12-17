@@ -1,0 +1,21 @@
+{
+  "quelle": "Folge 1 · Kapitel 001 (echte Whisper-Transkription, Modell: base, Sprache: de)",
+  "hinweis": "Original-Zeitstempel der ersten 9 Wörter – inklusive des echten Verhörers „Klot Code“ statt „Claude Code“ bei 1,50 s.",
+  "segment": {
+    "id": 0,
+    "start": 0.0,
+    "end": 6.68,
+    "text": "Moin! Das eben war Klot Code. Ich habe einen einzigen Satz getippt. Füge dem MCP-Server ein",
+    "words": [
+      { "word": "Moin!", "start": 0.0, "end": 0.3 },
+      { "word": "Das", "start": 0.76, "end": 0.88 },
+      { "word": "eben", "start": 0.88, "end": 1.24 },
+      { "word": "war", "start": 1.24, "end": 1.5 },
+      { "word": "Klot", "start": 1.5, "end": 1.92 },
+      { "word": "Code.", "start": 1.92, "end": 2.16 },
+      { "word": "Ich", "start": 2.78, "end": 2.9 },
+      { "word": "habe", "start": 2.9, "end": 2.98 },
+      { "word": "einen", "start": 2.98, "end": 3.26 }
+    ]
+  }
+}

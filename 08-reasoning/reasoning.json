@@ -1,0 +1,607 @@
+{
+  "datum": "2026-11-26",
+  "modell": "qwen3:8b",
+  "laeufe": 10,
+  "zusatz": "Antworte nur mit der Zahl.",
+  "aufgaben": [
+    {
+      "id": "sprint",
+      "text": "Ein Sprint hat 10 Arbeitstage. Im Team sind 4 Leute. 2 davon sind je 3 Tage im Urlaub. Jede Person schafft pro Tag 6 Stunden konzentrierte Arbeit. Wie viele Stunden hat der Sprint?",
+      "richtig": 204,
+      "ohne": {
+        "treffer": 0,
+        "tokenMedian": 4,
+        "sekundenMedian": 0.1,
+        "laeufe": [
+          {
+            "seed": 1,
+            "antwort": "42",
+            "zahl": 42,
+            "ok": false,
+            "token": 3,
+            "sekunden": 0.2,
+            "notizen": ""
+          },
+          {
+            "seed": 2,
+            "antwort": "120",
+            "zahl": 120,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 3,
+            "antwort": "120",
+            "zahl": 120,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 4,
+            "antwort": "24",
+            "zahl": 24,
+            "ok": false,
+            "token": 3,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 5,
+            "antwort": "120",
+            "zahl": 120,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 6,
+            "antwort": "240",
+            "zahl": 240,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 7,
+            "antwort": "108",
+            "zahl": 108,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 8,
+            "antwort": "108",
+            "zahl": 108,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 9,
+            "antwort": "108",
+            "zahl": 108,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 10,
+            "antwort": "108",
+            "zahl": 108,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          }
+        ]
+      },
+      "mit": {
+        "treffer": 10,
+        "tokenMedian": 797,
+        "sekundenMedian": 18.6,
+        "laeufe": [
+          {
+            "seed": 1,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 558,
+            "sekunden": 13.8,
+            "notizen": "Okay, let's see. I need to calculate the total number of hours the sprint has. The sprint is 10 working days. There are 4 people in the team. Two of them are on vacation for 3 days each. Each person can do 6 hours of focused work per day. So, I need to find out how many hours the entire sprint has, considering the vacation days.\n\nFirst, let me break it down. The sprint is 10 days long. But two people are on vacation for 3 days each. So, those two people will have fewer working days. The other two people are working all 10 days. Wait, but how does the vacation affect the total hours? Maybe I need to calculate the total hours each person contributes and then sum them up.\n\nEach person works 6 hours per day. So for each person, their total hours would be days they worked multiplied by 6. Let's check the two people on vacation first. Each is on vacation for 3 days, so they work 10 - 3 = 7 days. So each of those two contributes 7 days * 6 hours/day. The other two people are working all 10 days, so 10 days * 6 hours/day. Then sum all those up.\n\nLet me compute that. For the two on vacation: 2 people * 7 days * 6 hours. For the other two: 2 people * 10 days * 6 hours. Then add them together.\n\nCalculating each part:\n\nFirst part: 2 * 7 * 6 = 14 * 6 = 84 hours.\n\nSecond part: 2 * 10 * 6 = 20 * 6 = 120 hours.\n\nTotal hours: 84 + 120 = 204 hours.\n\nWait, but let me double-check. Maybe I should think about it differently. The total hours would be the sum of each person's working days multiplied by 6. So:\n\nPerson 1: 10 days * 6 = 60\n\nPerson 2: 10 days * 6 = 60\n\nPerson 3: (10 - 3) days * 6 = 7 * 6 = 42\n\nPerson 4: (10 - 3) days * 6 = 7 * 6 = 42\n\nTotal: 60 + 60 + 42 + 42 = 204. Yep, same result.\n\nSo the sprint has 204 hours. That should be the answer.\n"
+          },
+          {
+            "seed": 2,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 761,
+            "sekunden": 17.9,
+            "notizen": "Okay, let's see. The question is about calculating the total number of hours in a sprint. The sprint has 10 working days. There are 4 people in the team. Two of them are on vacation for 3 days each. Each person can do 6 hours of focused work per day. I need to find out the total hours for the sprint.\n\nFirst, I need to figure out how many days each person is actually working. The sprint is 10 days long. But two people are on vacation for 3 days each. So, those two people will have 3 days off. Wait, does that mean they are not working those 3 days? So, their working days would be 10 days minus 3 days, which is 7 days each? Or are they on vacation during the sprint? The question says \"2 davon sind je 3 Tage im Urlaub.\" So, \"davon\" refers to the 4 people. So, two of the four are on vacation for 3 days each during the sprint. So, each of those two is absent for 3 days. Therefore, their working days would be 10 - 3 = 7 days. The other two people are not on vacation, so they work all 10 days.\n\nSo, total working days for each person:\n\n- Two people: 7 days each\n- Two people: 10 days each\n\nNow, each person works 6 hours per day. So, total hours per person would be:\n\nFor the two on vacation: 7 days * 6 hours/day = 42 hours each\nFor the other two: 10 days * 6 hours/day = 60 hours each\n\nThen, total hours for the sprint would be the sum of all four people's hours.\n\nSo, 2 people * 42 hours + 2 people * 60 hours.\n\nCalculating that:\n\n2 * 42 = 84\n2 * 60 = 120\nTotal: 84 + 120 = 204\n\nWait, let me check again. Maybe I made a mistake here.\n\nWait, the sprint is 10 days. Each day, the team works. But some people are not working on certain days. So, the total hours would be the sum of each person's working hours.\n\nSo, for the two people on vacation for 3 days: each works 10 - 3 = 7 days. So 7 * 6 = 42 hours each. Two people: 42 * 2 = 84.\n\nFor the other two people: they work all 10 days. So 10 * 6 = 60 hours each. Two people: 60 * 2 = 120.\n\nTotal hours: 84 + 120 = 204.\n\nHmm, that seems correct. But wait, maybe there's another way to calculate it. Let's think about total available hours if everyone worked all days, then subtract the vacation days.\n\nTotal team days: 4 people * 10 days = 40 person-days.\n\nBut two people are on vacation for 3 days each, so total vacation days are 2 * 3 = 6 person-days.\n\nSo, total working person-days: 40 - 6 = 34.\n\nThen, each person-day is 6 hours, so total hours: 34 * 6 = 204. Same result.\n\nYes, so that's consistent. So the answer should be 204.\n"
+          },
+          {
+            "seed": 3,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 665,
+            "sekunden": 15.5,
+            "notizen": "Okay, let's see. The question is about calculating the total hours in a sprint. Let me break it down step by step.\n\nFirst, the sprint has 10 working days. So, that's the total duration. Now, there are 4 people in the team. But two of them are on vacation for 3 days each. Wait, does that mean each of those two people is away for 3 days, or that together they are away for 3 days? The wording says \"2 davon sind je 3 Tage im Urlaub.\" The German phrase \"je\" here probably means each. So each of the two people is on vacation for 3 days. So, each of those two people is missing 3 days of work. \n\nSo, total days in the sprint: 10 days. \n\nNow, for each person, how many days they work. The two people on vacation: each is absent for 3 days. So, their working days would be 10 - 3 = 7 days each. The other two people aren't mentioned as being on vacation, so they work all 10 days. \n\nSo, total working days per person: \n\n- 2 people: 7 days each\n- 2 people: 10 days each\n\nNow, each person works 6 hours per day. So, total hours per person would be (working days) * 6 hours. \n\nCalculating for each person:\n\nFor the two on vacation: 7 days * 6 hours/day = 42 hours each\nFor the other two: 10 days * 6 hours/day = 60 hours each\n\nTotal hours for all four people: \n\n2 people * 42 hours = 84 hours\n2 people * 60 hours = 120 hours\nTotal = 84 + 120 = 204 hours.\n\nWait, let me check again. Maybe I made a mistake in the calculation. Let me verify:\n\nEach of the two vacation days: 3 days off, so 10 -3 =7 days working. 7*6=42 per person. Two people: 42*2=84.\n\nThe other two work all 10 days: 10*6=60 each. Two people: 60*2=120.\n\nTotal hours: 84 + 120 = 204. That seems correct.\n\nAlternatively, maybe I should calculate the total available hours and subtract the vacation hours? Let's try that approach.\n\nTotal available hours if everyone works all 10 days: 4 people * 10 days * 6 hours = 240 hours.\n\nNow, subtract the hours lost due to vacation. Each of the two people is on vacation for 3 days. So, each loses 3 days * 6 hours = 18 hours. Two people: 18*2=36 hours.\n\nTotal hours: 240 - 36 = 204. Same result. So that's a good check.\n\nTherefore, the answer should be 204.\n"
+          },
+          {
+            "seed": 4,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 818,
+            "sekunden": 19.5,
+            "notizen": "Okay, let's see. I need to calculate the total number of hours the sprint has. The sprint is 10 working days long. There are 4 people in the team. Two of them are on vacation for 3 days each. Each person can do 6 hours of focused work per day. So, I need to figure out how many hours the team can work in total during the sprint.\n\nFirst, let me break down the information. The sprint is 10 days. But some people are on vacation. So, the two people who are on vacation each miss 3 days. Wait, does that mean they are not working those days? So, their working days are reduced by 3 days each. Let me check.\n\nTotal days in the sprint: 10. For each of the two people on vacation, they are away for 3 days. So, their contribution to the total hours would be less. The other two people are working all 10 days. So, maybe I need to calculate the total hours for each person and sum them up.\n\nEach person works 6 hours per day. So, for the two people not on vacation: they work 10 days * 6 hours/day. For the two people on vacation, they work (10 days - 3 days) * 6 hours/day. Wait, is that correct? If they are on vacation for 3 days, then they work 10 - 3 = 7 days? Or is the vacation time during the sprint? Let me think again.\n\nThe sprint is 10 working days. The two people are on vacation for 3 days each. So, during those 10 days, each of these two people is absent for 3 days. Therefore, their working days are 10 - 3 = 7 days. So, each of those two people contributes 7 days * 6 hours/day. The other two people are working all 10 days, so 10 days * 6 hours/day. Then sum all that up.\n\nLet me compute that. First, the two people on vacation: 2 people * 7 days * 6 hours/day. The other two: 2 people * 10 days * 6 hours/day. So total hours would be (2*7*6) + (2*10*6). Let me calculate each part.\n\n2 * 7 * 6 = 14 * 6 = 84.\n\n2 * 10 * 6 = 20 * 6 = 120.\n\nTotal hours: 84 + 120 = 204.\n\nWait, is that right? Let me check again. Alternatively, maybe the two people on vacation are each missing 3 days, so total days they work is 10 - 3 = 7. So yes, 7 days each. So total hours for them is 2 * 7 * 6 = 84. The other two work all 10 days: 2 * 10 * 6 = 120. Total 84 + 120 = 204. So the answer is 204?\n\nAlternatively, maybe I should think of the total available hours if everyone worked all days, then subtract the hours lost due to vacation. Let's see. Total days: 10. All 4 people working all days: 4 * 10 * 6 = 240 hours. Then subtract the vacation hours. Each of the two people is on vacation for 3 days, so 2 people * 3 days * 6 hours/day = 36 hours. So total hours would be 240 - 36 = 204. Same result. So that's correct.\n\nTherefore, the total hours of the sprint is 204.\n"
+          },
+          {
+            "seed": 5,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 820,
+            "sekunden": 18.8,
+            "notizen": "Okay, let's see. I need to calculate the total number of hours in a sprint. The sprint has 10 working days. There are 4 people in the team. Two of them are on vacation for 3 days each. Each person can do 6 hours of focused work per day. The question is asking for the total hours of the sprint. \n\nFirst, let me break it down. The sprint is 10 days long. But not all team members are working every day. Two people are on vacation for 3 days each. So, those two are absent for 3 days. That means, for those 3 days, they aren't contributing their 6 hours. \n\nWait, but how does the vacation affect the total hours? If the sprint is 10 days, but some people are on vacation during those days, their absence reduces the total hours. So, I need to calculate the total hours contributed by each person, considering their vacation days, and then sum them up.\n\nLet me think. Each person normally works 6 hours per day. So, for each person, if they work all 10 days, they contribute 10 days * 6 hours/day = 60 hours. But two people are on vacation for 3 days each. So, those two people will work 10 - 3 = 7 days. Therefore, their contribution is 7 days * 6 hours/day = 42 hours each. \n\nThe other two people are not on vacation, so they work all 10 days. So, their contribution is 10 days * 6 hours/day = 60 hours each. \n\nNow, adding up all contributions: \n\nTwo people with 42 hours each: 2 * 42 = 84 hours. \n\nTwo people with 60 hours each: 2 * 60 = 120 hours. \n\nTotal hours = 84 + 120 = 204 hours. \n\nWait, but let me check if I considered the vacation days correctly. The sprint is 10 days. Two people are on vacation for 3 days each. So, each of those two is missing 3 days. Therefore, their working days are 10 - 3 = 7. That seems right. \n\nAlternatively, maybe the question is about the total available hours if everyone worked all days, minus the vacation days? Wait, but the question says \"Wie viele Stunden hat der Sprint?\" which translates to \"How many hours does the sprint have?\" So, I think it refers to the total hours the team can work, considering the vacation days. \n\nSo, the approach is correct. Each person's contribution is based on their working days. So, two people working 7 days, two people working 10 days. \n\nCalculating again: \n\nFor the two on vacation: 2 people * 7 days * 6 hours = 84 hours. \n\nFor the other two: 2 people * 10 days * 6 hours = 120 hours. \n\nTotal: 84 + 120 = 204. \n\nHmm, that seems correct. Let me see if there's another way to think about it. \n\nAlternatively, total hours if everyone worked all 10 days: 4 people * 10 days * 6 hours = 240 hours. \n\nThen subtract the hours lost due to vacation. Each of the two people is on vacation for 3 days, so each loses 3 days * 6 hours = 18 hours. Two people: 2 * 18 = 36 hours. \n\nSo total hours would be 240 - 36 = 204. \n\nYes, that gives the same result. So, 204 hours. \n\nTherefore, the answer should be 204.\n"
+          },
+          {
+            "seed": 6,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 567,
+            "sekunden": 12.9,
+            "notizen": "Okay, let's see. The user is asking about the total hours in a sprint. Let me break down the information given.\n\nFirst, the sprint has 10 working days. There are 4 people in the team. Out of these, 2 people are on vacation for 3 days each. Each person can do 6 hours of focused work per day. I need to calculate the total hours for the sprint.\n\nSo, the key steps here are:\n\n1. Calculate the total number of days each person works.\n2. Multiply that by the number of hours each person works per day.\n3. Sum up all the hours for all team members.\n\nBut wait, there are two people on vacation. Each of them is away for 3 days. So, for those two, their working days would be 10 days minus 3 days, which is 7 days each. The other two team members aren't on vacation, so they work all 10 days.\n\nLet me verify that. The sprint is 10 days. If two people are on vacation for 3 days each, does that mean they are absent for 3 days during the sprint? So their working days would be 10 - 3 = 7 days. Yes, that makes sense.\n\nSo, for each of the two vacationing people: 7 days * 6 hours/day = 42 hours each.\n\nFor the other two people: 10 days * 6 hours/day = 60 hours each.\n\nThen total hours would be (2 people * 42 hours) + (2 people * 60 hours).\n\nLet me compute that:\n\n2 * 42 = 84\n\n2 * 60 = 120\n\nTotal is 84 + 120 = 204 hours.\n\nWait, but let me make sure I didn't miss anything. The question says \"Wie viele Stunden hat der Sprint?\" which translates to \"How many hours does the sprint have?\" So it's the total hours contributed by all team members during the sprint.\n\nAnother way to think about it: total person-days multiplied by hours per day, adjusted for vacation days.\n\nTotal person-days without considering vacation: 4 people * 10 days = 40 person-days.\n\nBut two people are on vacation for 3 days each, so they have 3 days less. So total person-days is 40 - (2 * 3) = 40 - 6 = 34 person-days.\n\nThen multiply by 6 hours per day: 34 * 6 = 204 hours. Same result.\n\nYes, that matches. So the answer should be 204.\n"
+          },
+          {
+            "seed": 7,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 1057,
+            "sekunden": 24.6,
+            "notizen": "Okay, let's see. The question is about calculating the total hours of a sprint. Let me break it down step by step.\n\nFirst, the sprint has 10 working days. So that's the total duration. Now, there are 4 people in the team. Out of these, 2 are on vacation for 3 days each. Wait, does that mean each of those 2 people is away for 3 days, or that together they are away for 3 days? The wording says \"2 davon sind je 3 Tage im Urlaub.\" The German \"je\" here probably means each. So each of the 2 people is on vacation for 3 days. So each of those two has 3 days off. \n\nSo, for each of those two people, they are not working on those 3 days. The other two people are working all 10 days, right? So let's calculate the total working days per person.\n\nFor the two people on vacation: each has 10 days minus 3 days = 7 days of work. So each contributes 7 days. \n\nFor the other two people: they work all 10 days. \n\nSo total working days across all team members would be:\n\n(2 people * 7 days) + (2 people * 10 days) = 14 days + 20 days = 34 days.\n\nWait, but each day, each person works 6 hours. So total hours would be total working days multiplied by 6 hours per day?\n\nWait, no. Wait, each person works 6 hours per day. So for each person, their total hours would be (number of days they work) * 6 hours. \n\nSo for the two people on vacation: each works 7 days * 6 hours = 42 hours. Two people would be 84 hours.\n\nFor the other two people: each works 10 days * 6 hours = 60 hours. Two people would be 120 hours.\n\nTotal hours would be 84 + 120 = 204 hours.\n\nWait, but let me check again. Maybe I should calculate the total days first. The total number of days each person works:\n\nTotal days for all team members: (2 people * 7 days) + (2 people * 10 days) = 14 + 20 = 34 days. Then multiply by 6 hours per day? Wait, no, because each day, each person works 6 hours. So if we have 34 days of work across the team, but each day, each person contributes 6 hours. Wait, no, that approach is mixing days and hours. Let me think again.\n\nEach person's contribution is (days they work) * 6 hours. So total hours is sum over all people of (days they work * 6 hours). So that would be:\n\nFor the two on vacation: each has 7 days * 6 = 42 hours, total 84.\n\nFor the two working all days: each has 10 * 6 = 60, total 120.\n\nTotal hours: 84 + 130? Wait, 84 + 120 is 204. Wait, 84 + 120 is 204. So the answer is 204.\n\nWait, but let me make sure I didn't make a mistake in the days. The sprint is 10 days. Two people are away 3 days each. So each of those two is working 10 - 3 = 7 days. The other two are working all 10 days. So total days worked by the team is (2*7 + 2*10) = 14 + 20 = 34 days. But since each day, each person works 6 hours, but how does that translate to total hours?\n\nWait, if you think of it as each day, each person contributes 6 hours. So over 10 days, each person would contribute 10*6 = 60 hours. But for the two on vacation, they contribute 7*6 = 42 hours each. So total hours is 2*42 + 2*60 = 84 + 120 = 204. That's the same as before.\n\nAlternatively, another way: total hours if everyone worked all days would be 4 people * 10 days * 6 hours = 240 hours. But subtract the hours lost due to vacation. Each of the two people is away 3 days, so each loses 3 days * 6 hours = 18 hours. So total lost hours is 2 * 18 = 36. Therefore, total hours would be 240 - 36 = 204. Same answer.\n\nYes, that seems consistent. So the answer should be 204.\n"
+          },
+          {
+            "seed": 8,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 676,
+            "sekunden": 15.7,
+            "notizen": "Okay, let's see. I need to calculate the total number of hours in a sprint. The sprint has 10 working days. There are 4 people in the team. Two of them are on vacation for 3 days each. Each person can do 6 hours of focused work per day. So, I need to figure out the total hours considering the vacation days.\n\nFirst, let me break down the information. The sprint is 10 days long. Each day, each person normally works 6 hours. But two people are on vacation for 3 days each. So, those two people will have fewer working days. The other two people are working all 10 days.\n\nSo, for the two people on vacation: each is missing 3 days. Therefore, each of them works 10 - 3 = 7 days. Then, their total hours would be 7 days * 6 hours/day. Since there are two such people, that would be 2 * 7 * 6.\n\nFor the other two people who are not on vacation, they work all 10 days. So their total hours would be 10 days * 6 hours/day, multiplied by 2 people.\n\nThen, adding both contributions together should give the total hours in the sprint.\n\nLet me compute that step by step.\n\nFirst, calculate the hours for the two vacation days:\n\nEach vacation person: 7 days * 6 hours = 42 hours. Two people: 42 * 2 = 84 hours.\n\nThen, the other two people: 10 days * 6 hours = 60 hours per person. Two people: 60 * 2 = 120 hours.\n\nTotal hours: 84 + 120 = 204 hours.\n\nWait, let me check again. Maybe I made a mistake in the calculation.\n\nWait, 7 days * 6 hours is 42 per person. Two people: 42 * 2 = 84. Correct.\n\nFor the other two: 10 days * 6 hours = 60 per person. Two people: 60 * 2 = 120. So total is 84 + 120 = 204. Hmm, that seems right. But let me think again.\n\nAlternatively, maybe the total hours can be calculated as (total days * number of people * hours per day) minus the vacation days.\n\nTotal days: 10. Total people: 4. Hours per day: 6.\n\nTotal without considering vacation: 10 * 4 * 6 = 240 hours.\n\nNow, subtract the vacation days. Each vacation person is missing 3 days. So two people, each missing 3 days: total missing days = 2 * 3 = 6 days. Each missing day is 6 hours (since each day they would have worked 6 hours). So total hours lost: 6 days * 6 hours = 36 hours.\n\nTherefore, total hours would be 240 - 36 = 204. Same result. So that seems correct.\n\nSo the answer should be 204.\n"
+          },
+          {
+            "seed": 9,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 894,
+            "sekunden": 22,
+            "notizen": "Okay, let's see. The question is about calculating the total number of hours in a sprint. Let me break down the information given.\n\nFirst, a sprint has 10 working days. There are 4 people in the team. Out of these, 2 people are on vacation for 3 days each. Each person can do 6 hours of focused work per day. I need to find the total hours for the sprint. The answer should just be the number, no explanation.\n\nAlright, so the sprint is 10 days long. But some team members are on vacation. Let me figure out how many days each person works. \n\nThere are 4 people. Two of them are on vacation for 3 days each. So, those two people are not working on those days. Wait, does that mean they are absent for 3 days each, or that they take 3 days off during the sprint? The question says \"je 3 Tage im Urlaub,\" which translates to \"each 3 days on vacation.\" So, each of those two people is on vacation for 3 days during the sprint. Therefore, their working days would be 10 days minus 3 days, which is 7 days. \n\nWait, but maybe the sprint is 10 days, and the vacation days are within that sprint. So, for the two people on vacation, they work 10 - 3 = 7 days. The other two people are not on vacation, so they work all 10 days. \n\nSo, total working days per person: \n\n- 2 people: 7 days each\n- 2 people: 10 days each\n\nNow, each day, each person works 6 hours. So, total hours would be the sum of each person's working days multiplied by 6 hours.\n\nLet me calculate that step by step.\n\nFirst, for the two people on vacation:\n\nEach works 7 days. So, 7 days * 6 hours/day = 42 hours per person. Two people would be 42 * 2 = 84 hours.\n\nThen, the other two people work all 10 days. 10 days * 6 hours/day = 60 hours per person. Two people would be 60 * 2 = 120 hours.\n\nAdding those together: 84 + 120 = 204 hours.\n\nWait, is that correct? Let me check again.\n\nAlternatively, maybe I should calculate total person-days first and then multiply by 6 hours. Let's see.\n\nTotal person-days: \n\nFor the two vacationers: 2 people * 7 days = 14 person-days\n\nFor the other two: 2 people * 10 days = 20 person-days\n\nTotal person-days: 14 + 20 = 34\n\nThen total hours: 34 person-days * 6 hours/day = 204 hours. Yes, same result. So that seems consistent.\n\nAlternatively, maybe I should think about the total days available and subtract the vacation days? Wait, but the sprint is 10 days. The team's total work is based on each person's availability. So, if two people are out for 3 days each, their contribution is less. So the total hours are indeed 204.\n\nWait, but let me confirm once more. Each person works 6 hours per day. So for each day they work, that's 6 hours. So, for each person, their total hours are days_worked * 6. Summing over all people gives the total hours.\n\nYes, so 2 people * (10 - 3) days * 6 + 2 people * 10 days * 6 = 2*7*6 + 2*10*6 = 84 + 120 = 204. Correct.\n\nSo the answer should be 204. Let me make sure there's no trick here. The question says \"Wie viele Stunden hat der Sprint?\" which is \"How many hours does the sprint have?\" So it's about the total work hours contributed by the team during the sprint, considering vacation days. Therefore, 204 is the right answer.\n"
+          },
+          {
+            "seed": 10,
+            "antwort": "204",
+            "zahl": 204,
+            "ok": true,
+            "token": 797,
+            "sekunden": 18.6,
+            "notizen": "Okay, let's see. The question is about calculating the total number of hours in a sprint. Let me break it down step by step.\n\nFirst, the sprint has 10 working days. So, that's 10 days. Now, there are 4 people in the team. But two of them are on vacation for 3 days each. Wait, does that mean each of those two people is away for 3 days during the sprint? So, they're not working those days. So, for those two people, their available days are reduced by 3 days each. Let me confirm that. The problem says \"2 davon sind je 3 Tage im Urlaub.\" So, \"je\" here means each, so each of the two is on vacation for 3 days. So, each of those two people is missing 3 days of work. \n\nSo, the total number of working days for each person would be 10 days minus their vacation days. For the two people on vacation: 10 - 3 = 7 days each. For the other two people, they don't have any vacation days, so they work all 10 days. \n\nNow, each person works 6 hours per day. So, for each person, the total hours they contribute is (number of days they work) multiplied by 6 hours. \n\nLet me calculate for each person:\n\nFor the two people on vacation:\n7 days * 6 hours/day = 42 hours each.\n\nFor the other two people:\n10 days * 6 hours/day = 60 hours each.\n\nNow, summing up all the hours:\n\nTwo people at 42 hours: 2 * 42 = 84 hours.\n\nTwo people at 60 hours: 2 * 60 = 120 hours.\n\nTotal hours in the sprint would be 84 + 120 = 204 hours.\n\nWait, let me check again. Maybe I made a mistake in the calculation. Let me verify each step.\n\nTotal days: 10. Correct.\n\nNumber of people: 4. Correct.\n\nVacation days: 2 people with 3 days each. So total vacation days for those two: 2 * 3 = 6 days. But wait, does that affect the total days? Or is it per person? Wait, no, each person is on vacation for 3 days, so each loses 3 days of work. So, each of those two people works 7 days. The other two work all 10 days. So, total hours per person:\n\nFor the first two: 7 * 6 = 42 each. For the other two: 10 * 6 = 60 each. Then total hours is 2*42 + 2*60 = 84 + 120 = 204. Yes, that seems right.\n\nAlternatively, maybe someone could think that the total days are 10, and subtract the vacation days? Wait, no. Because the vacation days are per person, not total. So the total work hours would be calculated per person, considering their own vacation days. So the approach is correct. \n\nAnother way to check: total hours without any vacation would be 4 people * 10 days * 6 hours = 240 hours. But since two people are on vacation for 3 days each, they are missing 3 days each. So total hours lost is 2 people * 3 days * 6 hours = 36 hours. Therefore, total hours would be 240 - 36 = 204. That's another way to get the same result. So that confirms it. \n\nYes, the answer is 204.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "builds",
+      "text": "Ein Build dauert 7 Minuten. Am Montag laufen 13 Builds, am Dienstag 3-mal so viele wie am Montag, am Mittwoch 8 weniger als am Dienstag. Wie viele Minuten Build-Zeit sind das insgesamt?",
+      "richtig": 581,
+      "ohne": {
+        "treffer": 5,
+        "tokenMedian": 115,
+        "sekundenMedian": 2.7,
+        "laeufe": [
+          {
+            "seed": 1,
+            "antwort": "Ein Build dauert 7 Minuten.  \nAm Montag: 13 Builds → 13 × 7 = 91 Minuten  \nAm Dienstag: 3 × 13 = 39 Builds → 39 × 7 = 273 Minuten  \nAm Mittwoch: 39 − 8 = 31 Builds → 31 × 7 = 217 Minuten  \n\nGesamt: 91 + 273 + 217 = 581  \n\n**581**",
+            "zahl": 581,
+            "ok": true,
+            "token": 118,
+            "sekunden": 2.9,
+            "notizen": ""
+          },
+          {
+            "seed": 2,
+            "antwort": "420",
+            "zahl": 420,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 3,
+            "antwort": "455",
+            "zahl": 455,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 4,
+            "antwort": "616",
+            "zahl": 616,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 5,
+            "antwort": "455",
+            "zahl": 455,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 6,
+            "antwort": "Erstelle eine Gleichung für die Anzahl der Builds an den drei Tagen:\n\n- Montag: 13 Builds\n- Dienstag: 3 × 13 = 39 Builds\n- Mittwoch: 39 − 8 = 31 Builds\n\nGesamtanzahl der Builds:  \n13 + 39 + 31 = 83\n\nJeder Build dauert 7 Minuten:  \n83 × 7 = 581\n\nAntwort: **581**",
+            "zahl": 581,
+            "ok": true,
+            "token": 115,
+            "sekunden": 2.7,
+            "notizen": ""
+          },
+          {
+            "seed": 7,
+            "antwort": "Zuerst berechnen wir die Anzahl der Builds pro Tag:\n\n- **Montag:** 13 Builds  \n- **Dienstag:** 3-mal so viele wie Montag → $ 13 \\times 3 = 39 $ Builds  \n- **Mittwoch:** 8 weniger als Dienstag → $ 39 - 8 = 31 $ Builds  \n\nNun berechnen wir die Gesamtbuildzeit:\n\n- Jeder Build dauert 7 Minuten.  \n- Gesamtbuildzeit = $ (13 + 39 + 31) \\times 7 = 83 \\times 7 = 581 $ Minuten\n\n**Antwort:** 581",
+            "zahl": 581,
+            "ok": true,
+            "token": 155,
+            "sekunden": 3.8,
+            "notizen": ""
+          },
+          {
+            "seed": 8,
+            "antwort": "434",
+            "zahl": 434,
+            "ok": false,
+            "token": 4,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 9,
+            "antwort": "Zuerst berechnen wir die Anzahl der Builds pro Tag:\n\n- **Montag:** 13 Builds  \n- **Dienstag:** 3 × 13 = 39 Builds  \n- **Mittwoch:** 39 − 8 = 31 Builds  \n\nNun berechnen wir die Gesamtbuildzeit:\n\n- **Montag:** 13 × 7 = 91 Minuten  \n- **Dienstag:** 39 × 7 = 273 Minuten  \n- **Mittwoch:** 31 × 7 = 217 Minuten  \n\n**Gesamtzeit:** 91 + 273 + 217 = 581\n\n**Antwort:** 581",
+            "zahl": 581,
+            "ok": true,
+            "token": 164,
+            "sekunden": 4.7,
+            "notizen": ""
+          },
+          {
+            "seed": 10,
+            "antwort": "Zuerst berechnen wir die Anzahl der Builds pro Tag:\n\n- **Montag**: 13 Builds  \n- **Dienstag**: 3-mal so viele wie Montag → $ 13 \\times 3 = 39 $ Builds  \n- **Mittwoch**: 8 weniger als Dienstag → $ 39 - 8 = 31 $ Builds  \n\nNun berechnen wir die Gesamtbuildzeit:\n\n- **Gesamtbuildzeit** = $ (13 + 39 + 31) \\times 7 $\n\nZuerst die Summe der Builds:  \n$ 13 + 39 + 31 = 83 $\n\nDann die Gesamtzeit:  \n$ 83 \\times 7 = 581 $\n\n**Antwort:** 581",
+            "zahl": 581,
+            "ok": true,
+            "token": 181,
+            "sekunden": 5.1,
+            "notizen": ""
+          }
+        ]
+      },
+      "mit": {
+        "treffer": 10,
+        "tokenMedian": 756,
+        "sekundenMedian": 17.6,
+        "laeufe": [
+          {
+            "seed": 1,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 1342,
+            "sekunden": 34,
+            "notizen": "Okay, let's see. So the problem is about calculating the total build time over three days: Monday, Tuesday, and Wednesday. Each build takes 7 minutes. On Monday, there are 13 builds. Tuesday has three times as many as Monday, and Wednesday has 8 fewer than Tuesday. I need to find the total minutes of build time for all three days combined. Alright, let me break this down step by step.\n\nFirst, let me note down the given information:\n\n- Each build takes 7 minutes.\n- Monday: 13 builds.\n- Tuesday: 3 times Monday's builds.\n- Wednesday: 8 fewer than Tuesday's builds.\n\nSo, the first thing is to calculate the number of builds each day, then multiply by 7 minutes per build to get the total time for each day, and then sum them up for the total.\n\nStarting with Monday. They said 13 builds. That's straightforward. So Monday's builds are 13.\n\nNow, Tuesday is 3 times as many as Monday. So that's 3 multiplied by Monday's builds. Let me compute that. 3 * 13. Let me do that multiplication. 3*10 is 30, and 3*3 is 9, so 30 + 9 = 39. So Tuesday has 39 builds.\n\nNext, Wednesday is 8 fewer than Tuesday. So that's Tuesday's builds minus 8. Since Tuesday has 39, subtracting 8 gives 39 - 8. Let me calculate that. 39 minus 8 is 31. So Wednesday has 31 builds.\n\nNow, I need to find the total number of builds over the three days. Let me add them up: Monday (13) + Tuesday (39) + Wednesday (31). Let me add them step by step. 13 + 39 is... 13 + 30 is 43, plus 9 more is 52. Then 52 + 31. Let me see, 52 + 30 is 82, plus 1 more is 83. So total builds are 83.\n\nBut wait, each build takes 7 minutes, so total time is 83 builds multiplied by 7 minutes per build. Let me calculate that. Hmm, 80 builds would be 80*7=560 minutes, and 3 builds would be 21 minutes, so total is 560 +21=581 minutes. Wait, but let me verify that again because I might have made a mistake in adding the builds.\n\nWait, let me check the builds again. Monday:13, Tuesday:39, Wednesday:31. Adding them up: 13 + 39 = 52, then 52 +31. Let me do 52 +30=82, then +1=83. Yes, that's correct. So 83 builds total. Then 83*7.\n\nAlternatively, maybe breaking down 83 into 80 +3. 80*7=560, 3*7=21, total 560+21=581. That seems right. But let me check another way. 83*7. Let me compute 83*7:\n\nFirst, 80*7 = 560, then 3*7=21, so 560 +21=581. Yes, same result.\n\nBut let me cross-verify the number of builds again to make sure I didn't make a mistake there. Monday is 13, Tuesday is 3 times that, which is 3*13=39. Wednesday is 8 less than Tuesday, so 39-8=31. So 13+39+31=83. Yes, that's correct. So 83 builds.\n\nSo total time is 83*7 minutes. Let me compute that again. 83 multiplied by 7. Let me do 80*7 + 3*7 = 560 +21=581. So 581 minutes. Therefore, the total build time is 581 minutes.\n\nWait, but let me check once more. Maybe I made a mistake in the multiplication. Let me do 83*7 step by step:\n\n7*80=560\n\n7*3=21\n\nAdding them together: 560 +21 = 581. Yes, that's correct. So the answer should be 581.\n\nAlternatively, maybe I can check by adding each day's time separately and then summing up.\n\nMonday: 13 builds *7 minutes = 91 minutes.\n\nTuesday: 39 builds *7 minutes. Let me compute 39*7. 40*7=280, minus 1*7=7, so 280-7=273 minutes.\n\nWednesday: 31 builds *7 minutes. Let me compute 30*7=210, plus 1*7=7, so 210+7=217 minutes.\n\nNow add them all up: Monday (91) + Tuesday (273) + Wednesday (217).\n\nFirst, 91 +273. Let me compute 90+270=360, then 1+3=4, so total 364. Then 364 +217. Let's break that down: 300+200=500, 64+17=81, so total 500+81=581. Yes, same result. So that confirms it. The total build time is 581 minutes.\n\nSo I think that's the correct answer. I don't see any mistakes in the calculations now. Both methods of calculating total builds first and then multiplying by 7, or calculating each day's time separately and adding them up, give the same result of 581 minutes. Therefore, the answer is 581.\n"
+          },
+          {
+            "seed": 2,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 969,
+            "sekunden": 22.7,
+            "notizen": "Okay, let's see. I need to calculate the total build time in minutes for the given days. The problem says that each build takes 7 minutes. Let me break down the information day by day.\n\nFirst, on Monday, there are 13 builds. So, for Monday, the time would be 13 builds multiplied by 7 minutes each. Let me write that down: 13 * 7. Hmm, 13 times 7 is 91 minutes. Got that.\n\nNext, on Tuesday, it's 3 times as many as Monday. Since Monday had 13 builds, Tuesday would have 3 * 13. Let me calculate that. 3 times 13 is 39 builds. Then, the time for Tuesday would be 39 builds * 7 minutes each. Let me do that multiplication: 39 * 7. Hmm, 40 * 7 is 280, so subtract 1*7 which is 7, so 280 - 7 = 273 minutes. Okay, that's Tuesday.\n\nNow, Wednesday has 8 fewer builds than Tuesday. Tuesday had 39 builds, so Wednesday is 39 - 8. That's 31 builds. Then, the time for Wednesday is 31 * 7. Let me compute that. 30 * 7 is 210, plus 1 * 7 is 7, so total 217 minutes.\n\nNow, to find the total build time for all three days, I need to add up the minutes from Monday, Tuesday, and Wednesday. So that's 91 (Monday) + 273 (Tuesday) + 217 (Wednesday). Let me add them step by step. \n\nFirst, 91 + 273. Let me add 90 + 270 which is 360, then add 1 + 3 which is 4, so total 364. Then add 217 to that. So 364 + 217. Let me break it down: 300 + 200 is 500, 60 + 10 is 70, 4 + 7 is 11. So adding those together: 500 + 70 is 570, plus 11 is 581. Wait, let me check that again. Maybe another way: 364 + 200 is 564, then +17 is 581. Yes, that seems right.\n\nWait, but let me verify the addition again to be sure. 91 + 273. Let's do 91 + 273. 91 + 200 is 291, 291 + 73 is 364. Then 364 + 217. 364 + 200 is 564, 564 + 17 is 581. Okay, that checks out. \n\nAlternatively, maybe I can calculate the total builds first and then multiply by 7. Let me try that method to cross-verify. \n\nTotal builds: Monday 13, Tuesday 39, Wednesday 31. So total builds = 13 + 39 + 31. Let's compute that. 13 + 39 is 52, then 52 + 31 is 83 builds. Then total time is 83 * 7. Let me calculate that. 80 * 7 is 560, 3 * 7 is 21, so 560 + 21 = 581. Oh, same result! So that confirms the total is 581 minutes. \n\nTherefore, the answer should be 581. Let me just make sure I didn't make any arithmetic errors. \n\nMonday: 13*7=91. Correct. Tuesday: 3*13=39, 39*7=273. Correct. Wednesday: 39-8=31, 31*7=217. Correct. Total builds: 13+39+31=83. 83*7=581. Yes, that's correct. So the total build time is 581 minutes.\n"
+          },
+          {
+            "seed": 3,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 514,
+            "sekunden": 11.9,
+            "notizen": "Okay, let's see. I need to calculate the total build time in minutes for the given days. The problem says that each build takes 7 minutes. Then, on Monday, there are 13 builds. Tuesday has three times as many as Monday, and Wednesday has 8 fewer than Tuesday. I need to find the total minutes for all these builds combined.\n\nFirst, let me break down each day's builds:\n\nMonday: 13 builds. That's straightforward.\n\nTuesday: Three times as many as Monday. So, 13 multiplied by 3. Let me calculate that. 13 * 3 is 39 builds on Tuesday.\n\nWednesday: 8 fewer than Tuesday. So, Tuesday's builds are 39, so subtract 8. That would be 39 - 8 = 31 builds on Wednesday.\n\nNow, I need to sum up all the builds for the three days. Let me add them up: 13 (Monday) + 39 (Tuesday) + 31 (Wednesday). Let's do that step by step. 13 + 39 is 52, and then 52 + 31 is 83. So, in total, there are 83 builds.\n\nEach build takes 7 minutes, so the total time is 83 multiplied by 7. Let me compute that. 80 * 7 is 560, and 3 * 7 is 21. Adding those together, 560 + 21 = 581 minutes.\n\nWait, let me double-check my addition to make sure I didn't make a mistake. So, Monday is 13, Tuesday is 39, Wednesday is 31. Adding 13 + 39: 10 + 30 is 40, 3 + 9 is 12, so 40 + 12 is 52. Then 52 + 31: 50 + 30 is 80, 2 + 1 is 3, so 80 + 3 is 83. That's correct. Then 83 * 7. Breaking it down, 80*7=560, 3*7=21, total 581. Yeah, that seems right. I think that's the answer.\n"
+          },
+          {
+            "seed": 4,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 510,
+            "sekunden": 11.8,
+            "notizen": "Okay, let's see. So the problem is about calculating the total build time over three days: Monday, Tuesday, and Wednesday. Each build takes 7 minutes. Let me break it down step by step.\n\nFirst, on Monday, there are 13 builds. Then, on Tuesday, it's 3 times as many as Monday. So, if Monday is 13, Tuesday should be 13 multiplied by 3. Let me calculate that: 13 * 3 equals 39 builds on Tuesday. \n\nNext, Wednesday has 8 fewer builds than Tuesday. Since Tuesday is 39, subtracting 8 gives 39 - 8 = 31 builds on Wednesday. \n\nNow, to find the total number of builds over the three days, I need to add up the builds from each day. That's 13 (Monday) + 39 (Tuesday) + 31 (Wednesday). Let me add those numbers: 13 + 39 is 52, and then 52 + 31 is 83. So, there are 83 builds in total.\n\nBut wait, each build takes 7 minutes. So the total build time is the number of builds multiplied by 7 minutes. Let me check that again. 83 builds times 7 minutes per build. Let me do the multiplication: 80*7 is 560, and 3*7 is 21, so 560 + 21 equals 581. \n\nHmm, let me verify the addition again. 13 + 39 is indeed 52, then 52 +31 is 83. Then 83 *7. Let me compute 83*7. 80*7 is 560, 3*7 is 21, so 560+21=581. Yeah, that seems right. \n\nWait, just to make sure I didn't make a mistake in the number of builds. Monday:13, Tuesday:13*3=39, Wednesday:39-8=31. So 13+39+31=83. Correct. Then 83*7=581. So the total build time is 581 minutes. That should be the answer.\n"
+          },
+          {
+            "seed": 5,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 584,
+            "sekunden": 13.6,
+            "notizen": "Okay, let's see. So the problem is about calculating the total build time over three days: Monday, Tuesday, and Wednesday. Each build takes 7 minutes. On Monday, there are 13 builds. Tuesday has three times as many as Monday, and Wednesday has 8 fewer than Tuesday. I need to find the total minutes of build time for all three days combined.\n\nFirst, I should figure out how many builds there are each day. Let's start with Monday. They said 13 builds. That's straightforward. Then Tuesday is three times as many as Monday. So 13 multiplied by 3. Let me calculate that: 13 * 3. 10*3 is 30, and 3*3 is 9, so 30 + 9 = 39. So Tuesday has 39 builds.\n\nNow Wednesday is 8 less than Tuesday. So that would be 39 minus 8. Let me do that subtraction: 39 - 8 = 31. So Wednesday has 31 builds.\n\nNow, to find the total build time, I need to add up all the builds from Monday, Tuesday, and Wednesday and then multiply by the time per build, which is 7 minutes. So first, let's add the number of builds each day.\n\nMonday: 13, Tuesday: 39, Wednesday: 31. Adding those together: 13 + 39 + 31. Let me add 13 and 39 first. 13 + 39 is 52. Then add 31 to that: 52 + 31. Hmm, 52 + 30 is 82, plus 1 more is 83. So total builds are 83.\n\nThen multiply that by 7 minutes per build. So 83 * 7. Let me break that down. 80*7 is 560, and 3*7 is 21. Adding those together: 560 + 21 = 581. So the total build time is 581 minutes.\n\nWait, let me double-check my addition. 13 + 39 is indeed 52. Then 52 + 31. Let me add 52 + 30 = 82, then +1 = 83. That's correct. Then 83 * 7. Let me verify that multiplication again. 80*7=560, 3*7=21, 560+21=581. Yes, that seems right. So the total minutes should be 581.\n"
+          },
+          {
+            "seed": 6,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 975,
+            "sekunden": 22.7,
+            "notizen": "Okay, let's see. I need to calculate the total build time in minutes for the given days. The problem says that each build takes 7 minutes. Let me break down the information day by day.\n\nStarting with Monday: there are 13 builds. So, for Monday, the time would be 13 builds multiplied by 7 minutes per build. Let me write that down as 13 * 7.\n\nThen, Tuesday has 3 times as many builds as Monday. Since Monday is 13, Tuesday would be 3 * 13. Let me calculate that. 3 times 13 is 39 builds on Tuesday. So, the time for Tuesday is 39 * 7.\n\nWednesday is 8 less than Tuesday. So, if Tuesday is 39 builds, then Wednesday is 39 - 8. Let me subtract that: 39 minus 8 is 31 builds. Therefore, Wednesday's time is 31 * 7.\n\nNow, I need to add up all the build times for Monday, Tuesday, and Wednesday. Let me compute each day's total first.\n\nMonday: 13 * 7. Let me do 10*7=70 and 3*7=21, so 70 +21=91 minutes.\n\nTuesday: 39 *7. Hmm, 40*7 is 280, so subtract 1*7 which is 7, so 280 -7=273 minutes.\n\nWednesday: 31*7. Let me think. 30*7=210 and 1*7=7, so 210 +7=217 minutes.\n\nNow, adding them all together: 91 (Monday) + 273 (Tuesday) + 217 (Wednesday). Let me add step by step.\n\nFirst, 91 + 273. Let me add 90 + 270 = 360, then 1 +3=4, so total 364? Wait, wait. Wait, 91 + 273. Let me do 91 + 273. 91 + 200 = 291, 291 +73= 364. Yes, that's correct.\n\nThen add Wednesday's 217. So 364 + 217. Let's break it down: 364 + 200 = 564, then 564 +17= 581. So total build time is 581 minutes?\n\nWait, let me check again to make sure I didn't make a calculation error. Let me verify each step.\n\nMonday: 13 builds *7 = 91. Correct.\n\nTuesday: 3 times Monday's builds, which is 13*3=39. 39*7: 30*7=210, 9*7=63, 210+63=273. Correct.\n\nWednesday: 39-8=31 builds. 31*7: 30*7=210, 1*7=7, 210+7=217. Correct.\n\nTotal: 91 + 273 +217. Let me add 91 +273 first. 91+273: 90+270=360, 1+3=4, total 364. Then 364 +217. 364 +200=564, 564 +17=581. Yes, that seems right.\n\nAlternatively, maybe there's a different way to compute the total. Let me try adding all the builds first and then multiplying by 7. Let me see:\n\nMonday:13, Tuesday:39, Wednesday:31. Total builds: 13 +39 +31. Let me compute that. 13+39=52, 52+31=83 builds. Then total time is 83 *7. Let me calculate 80*7=560, 3*7=21, so 560+21=581. Oh, same result. So that confirms it. Therefore, the total build time is 581 minutes.\n"
+          },
+          {
+            "seed": 7,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 818,
+            "sekunden": 19.1,
+            "notizen": "Okay, let's see. I need to calculate the total build time in minutes for the given days. Let me break down the problem step by step. \n\nFirst, the problem says that each build takes 7 minutes. Then, it gives the number of builds for each day: Monday has 13 builds, Tuesday has 3 times as many as Monday, and Wednesday has 8 fewer than Tuesday. I need to find the total build time for all three days combined.\n\nStarting with Monday: 13 builds. Since each build is 7 minutes, the total time for Monday would be 13 multiplied by 7. Let me write that down: 13 * 7. Let me calculate that. 10*7 is 70, and 3*7 is 21, so 70 + 21 = 91 minutes for Monday.\n\nNext, Tuesday has 3 times as many builds as Monday. Since Monday is 13 builds, Tuesday would be 3 * 13. Let me compute that. 3*10 is 30, and 3*3 is 9, so 30 + 9 = 39 builds on Tuesday. Then, the time for Tuesday is 39 builds * 7 minutes each. Let me do that multiplication. 39*7. Hmm, 40*7 is 280, subtract 1*7 which is 7, so 280 - 7 = 273 minutes for Tuesday.\n\nNow, Wednesday has 8 fewer builds than Tuesday. Tuesday was 39 builds, so Wednesday is 39 - 8. Let me subtract: 39 - 8 = 31 builds on Wednesday. Then, the time for Wednesday is 31 * 7 minutes. Calculating that, 30*7 is 210, and 1*7 is 7, so 210 + 7 = 217 minutes for Wednesday.\n\nNow, to find the total build time, I need to add up the times for Monday, Tuesday, and Wednesday. That would be 91 (Monday) + 273 (Tuesday) + 217 (Wednesday). Let me add them step by step. \n\nFirst, add Monday and Tuesday: 91 + 273. Let me do 90 + 270 = 360, then add 1 + 3 = 4, so total is 364. Then add Wednesday's 217 to that. 364 + 217. Let me break it down: 300 + 200 = 500, 60 + 10 = 70, 4 + 7 = 11. So adding those together: 500 + 70 = 570, plus 11 is 581. Wait, let me check that again to make sure I didn't make a mistake.\n\nAlternatively, adding 364 + 217: 364 + 200 = 564, then +17 = 581. Yes, that seems right. So the total build time is 581 minutes.\n\nLet me verify each step again to be sure. Monday: 13*7=91. Correct. Tuesday: 3*13=39, 39*7=273. Correct. Wednesday: 39-8=31, 31*7=217. Correct. Then adding 91+273=364, 364+217=581. Yes, that seems accurate. I think that's the right answer.\n"
+          },
+          {
+            "seed": 8,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 483,
+            "sekunden": 11.2,
+            "notizen": "Okay, let's see. The problem is about calculating the total build time over three days: Monday, Tuesday, and Wednesday. Each build takes 7 minutes. \n\nFirst, let me break down the information given. On Monday, there are 13 builds. Then on Tuesday, it's 3 times as many as Monday. So I need to calculate Tuesday's builds first. If Monday is 13, then Tuesday would be 13 multiplied by 3. Let me do that: 13 * 3 equals 39. So Tuesday has 39 builds.\n\nNext, Wednesday has 8 fewer builds than Tuesday. Since Tuesday is 39, subtracting 8 gives 39 - 8 = 31 builds on Wednesday. \n\nNow, I need to find the total number of builds across all three days. That would be Monday's 13 plus Tuesday's 39 plus Wednesday's 31. Let me add those up: 13 + 39 is 52, and then 52 + 31 is 83. So there are 83 builds in total.\n\nEach build takes 7 minutes, so the total build time is 83 multiplied by 7. Let me compute that. 80 * 7 is 560, and 3 * 7 is 21. Adding those together: 560 + 21 = 581. \n\nWait, let me double-check that multiplication to be sure. 83 * 7. Breaking it down: 80*7=560, 3*7=21. Yes, 560+21 is indeed 581. So the total build time should be 581 minutes. \n\nLet me just recap to ensure I didn't make any mistakes in the steps. Monday: 13 builds. Tuesday: 13*3=39. Wednesday: 39-8=31. Total builds: 13+39+31=83. Total time: 83*7=581. Yep, that seems right. I don't think I missed anything here. The answer should be 581.\n"
+          },
+          {
+            "seed": 9,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 756,
+            "sekunden": 17.6,
+            "notizen": "Okay, let me try to figure out this problem. So, the question is about calculating the total build time over three days: Monday, Tuesday, and Wednesday. Each build takes 7 minutes. \n\nFirst, let me break down the information given. On Monday, there are 13 builds. Then, on Tuesday, it's 3 times as many as Monday. And on Wednesday, there are 8 fewer builds than on Tuesday. We need to find the total build time in minutes.\n\nAlright, let me start by calculating the number of builds each day. \n\nStarting with Monday: 13 builds. That's straightforward.\n\nFor Tuesday, it's 3 times the number of Monday's builds. So, 3 multiplied by 13. Let me do that math: 3 * 13 equals 39. So, Tuesday has 39 builds.\n\nNow, Wednesday has 8 fewer builds than Tuesday. So, I need to subtract 8 from Tuesday's total. That would be 39 - 8. Let me calculate that: 39 minus 8 is 31. So, Wednesday has 31 builds.\n\nNow, to find the total number of builds over the three days, I need to add up the builds from each day. That would be Monday's 13 plus Tuesday's 39 plus Wednesday's 31. Let me add them step by step. \n\nFirst, 13 + 39. Hmm, 13 + 39 is 52. Then, adding Wednesday's 31 to that: 52 + 31. Let me check that. 52 + 30 is 82, and then plus 1 more is 83. So, the total number of builds is 83.\n\nBut wait, each build takes 7 minutes. So, the total build time is the total number of builds multiplied by 7 minutes per build. So, 83 builds * 7 minutes per build. Let me compute that.\n\nBreaking it down: 80 builds * 7 minutes = 560 minutes, and 3 builds * 7 minutes = 21 minutes. Adding those together: 560 + 21 = 581 minutes. \n\nLet me verify that again to make sure I didn't make any calculation errors. \n\nMonday: 13 builds. Tuesday: 3*13=39. Wednesday: 39-8=31. Total builds: 13+39=52, 52+31=83. 83*7. Let me do 83*7 another way. 7*80=560, 7*3=21, so 560+21=581. Yes, that seems right.\n\nAlternatively, I can compute 83*7 directly. 80*7 is 560, 3*7 is 21, so 560+21=581. Yep, same result. \n\nI think that's correct. Let me just check if I interpreted the problem correctly. The question says \"Wie viele Minuten Build-Zeit sind das insgesamt?\" which translates to \"What is the total build time in minutes?\" So, yes, multiplying the total number of builds by 7 minutes each gives the total time. \n\nNo, I don't think I missed anything. The numbers add up correctly. So the final answer should be 581 minutes.\n"
+          },
+          {
+            "seed": 10,
+            "antwort": "581",
+            "zahl": 581,
+            "ok": true,
+            "token": 555,
+            "sekunden": 12.9,
+            "notizen": "Okay, let's see. I need to calculate the total build time over three days: Monday, Tuesday, and Wednesday. Each build takes 7 minutes. \n\nFirst, let's break down the number of builds each day. \n\nOn Monday, there are 13 builds. That's straightforward. \n\nThen, on Tuesday, it's 3 times as many as Monday. So, if Monday is 13, Tuesday would be 13 multiplied by 3. Let me do that calculation: 13 * 3. Hmm, 10*3 is 30, and 3*3 is 9, so 30 + 9 = 39. So, Tuesday has 39 builds.\n\nNext, Wednesday has 8 fewer builds than Tuesday. Since Tuesday is 39, subtracting 8 gives 39 - 8. Let me check that: 39 minus 8 is 31. So, Wednesday has 31 builds.\n\nNow, I need to find the total number of builds over the three days. Let me add them up: Monday (13) + Tuesday (39) + Wednesday (31). Let me add them step by step. 13 + 39 is 52, and then 52 + 31. Hmm, 52 + 30 is 82, plus 1 more is 83. So, total builds are 83.\n\nEach build takes 7 minutes, so total time is 83 multiplied by 7. Let me calculate that. 80*7 is 560, and 3*7 is 21. Adding those together: 560 + 21 = 581. \n\nWait, let me double-check the addition. 83 * 7. Alternatively, 83*7 can be broken down as (80 + 3)*7 = 80*7 + 3*7 = 560 + 21 = 581. Yep, that seems right. \n\nSo, the total build time is 581 minutes. Let me just verify each step again to make sure I didn't make any mistakes. \n\nMonday: 13 builds. Tuesday: 13*3=39. Wednesday: 39-8=31. Total builds: 13+39=52, 52+31=83. 83*7=581. All steps check out. I think that's the correct answer.\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "server",
+      "text": "Ein Server verarbeitet 48 Anfragen pro Sekunde. 3 Server laufen 25 Sekunden lang, dann fällt einer aus, und die übrigen 2 laufen noch 35 Sekunden. Wie viele Anfragen wurden insgesamt verarbeitet?",
+      "richtig": 6960,
+      "ohne": {
+        "treffer": 2,
+        "tokenMedian": 5,
+        "sekundenMedian": 0.1,
+        "laeufe": [
+          {
+            "seed": 1,
+            "antwort": "3480",
+            "zahl": 3480,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.3,
+            "notizen": ""
+          },
+          {
+            "seed": 2,
+            "antwort": "48 * 3 * 25 + 48 * 2 * 35 = 3600 + 3360 = 6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 39,
+            "sekunden": 0.9,
+            "notizen": ""
+          },
+          {
+            "seed": 3,
+            "antwort": "4800",
+            "zahl": 4800,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 4,
+            "antwort": "4800",
+            "zahl": 4800,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 5,
+            "antwort": "4800",
+            "zahl": 4800,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 6,
+            "antwort": "4800",
+            "zahl": 4800,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 7,
+            "antwort": "48 * 3 * 25 + 48 * 2 * 35 = 3600 + 3360 = 6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 39,
+            "sekunden": 0.9,
+            "notizen": ""
+          },
+          {
+            "seed": 8,
+            "antwort": "4800",
+            "zahl": 4800,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 9,
+            "antwort": "4800",
+            "zahl": 4800,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.1,
+            "notizen": ""
+          },
+          {
+            "seed": 10,
+            "antwort": "4800",
+            "zahl": 4800,
+            "ok": false,
+            "token": 5,
+            "sekunden": 0.1,
+            "notizen": ""
+          }
+        ]
+      },
+      "mit": {
+        "treffer": 10,
+        "tokenMedian": 800,
+        "sekundenMedian": 18.6,
+        "laeufe": [
+          {
+            "seed": 1,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 1012,
+            "sekunden": 23.6,
+            "notizen": "Okay, let's see. I need to calculate the total number of requests processed by the servers. The problem says that a server handles 48 requests per second. Then there are three servers running for 25 seconds, then one of them breaks down, and the remaining two continue for another 35 seconds. I need to find the total number of requests processed in total.\n\nFirst, let me break it down step by step. \n\nSo, initially, there are three servers. Each server can handle 48 requests per second. So, if all three are running, the total number of requests per second would be 3 times 48. Let me calculate that. 3 * 48 is 144 requests per second. And they run for 25 seconds. So, the number of requests during the first period would be 144 requests/sec * 25 sec. Let me do that multiplication. 144 * 25. Hmm, 144 * 25. Well, 144 * 10 is 1440, 144 * 20 is 2880, and 144 * 5 is 720. So adding those together, 2880 + 720 = 3600. Wait, that's 144 * 25 = 3600 requests. Okay, that seems right.\n\nThen, after 25 seconds, one server breaks down. So now there are two servers left. These two servers continue to run for another 35 seconds. So, the rate here would be two servers times 48 requests per second. That's 2 * 48 = 96 requests per second. Then, multiplying by 35 seconds. Let me calculate that. 96 * 35. Hmm, 96 * 30 is 2880, and 96 * 5 is 480. So adding those gives 2880 + 480 = 3360. So that's 3360 requests during the second period.\n\nNow, to find the total number of requests processed, I need to add the requests from both periods. So, 3600 (from the first 25 seconds) plus 3360 (from the next 35 seconds). Let me add those. 3600 + 3360. Breaking it down, 3000 + 3000 is 6000, 600 + 360 is 960. So total is 6000 + 960 = 6960. Wait, is that correct? Let me check again. 3600 + 3360. 3600 + 3000 is 6600, and then + 360 is 6960. Yes, that's correct.\n\nWait a second, let me make sure I didn't make any calculation errors. Let me verify the first part again. 3 servers * 48 requests/sec = 144 requests/sec. 144 * 25 seconds. 144 * 25. Another way to calculate 144 * 25 is to multiply 144 by 100 and divide by 4. So 144 * 100 = 14400, divided by 4 is 3600. That's the same as before. Okay, that's correct.\n\nThen, 2 servers * 48 = 96 requests/sec. 96 * 35. Let me think of 96 * 35 as 96 * (30 + 5) = 96*30 + 96*5. 96*30: 96*10 is 960, times 3 is 2880. 96*5 is 480. Adding them gives 2880 + 480 = 3360. That's correct.\n\nSo total requests: 3600 + 3360 = 6960. Therefore, the answer should be 6960. I think that's right. Let me just check if there's any chance I misread the problem. The initial three servers run for 25 seconds, then one fails, and the remaining two run for 35 seconds. Yes, that's what I calculated. So the total is 6960.\n"
+          },
+          {
+            "seed": 2,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 778,
+            "sekunden": 18.1,
+            "notizen": "Okay, let's see. The problem says that a server processes 48 requests per second. There are 3 servers running for 25 seconds, then one goes down, and the remaining two run for another 35 seconds. I need to find the total number of requests processed.\n\nFirst, I should figure out how many requests each server handles during their respective time periods. \n\nSo, initially, all three servers are running for 25 seconds. Each server processes 48 requests per second. So, for one server, that would be 48 requests/sec * 25 seconds. Then since there are three servers, I multiply that by 3. Let me write that down:\n\nFirst phase: 3 servers * 48 requests/sec * 25 seconds.\n\nThen, after 25 seconds, one server goes down, so there are two servers left. These two run for 35 seconds. So, the second phase is 2 servers * 48 requests/sec * 35 seconds.\n\nTotal requests would be the sum of the first phase and the second phase.\n\nLet me calculate each part step by step.\n\nFirst phase: 3 * 48 * 25. Let me compute 48 * 25 first. 48 * 25 is the same as 48 * (100/4) = 48 * 25. Well, 48 * 25 can be calculated as 48 * 20 + 48 * 5 = 960 + 240 = 1200. So, 48 * 25 = 1200. Then multiply by 3 servers: 1200 * 3 = 3600 requests in the first phase.\n\nSecond phase: 2 servers * 48 requests/sec * 35 seconds. Let's compute 48 * 35 first. 48 * 35. Hmm, 48 * 30 = 1440, and 48 * 5 = 240, so 1440 + 240 = 1680. Then multiply by 2 servers: 1680 * 2 = 3360 requests in the second phase.\n\nNow, add the two phases together: 3600 + 3360. Let me add them. 3600 + 3360 = 6960.\n\nWait, let me check that again. 3600 + 3360. 3000 + 3000 = 6000, 600 + 360 = 960. So total is 6000 + 960 = 6960. Yeah, that seems right.\n\nSo, the total number of requests processed is 6960. Let me just verify all steps once more to make sure I didn't make a calculation error.\n\nFirst phase: 3 servers * 25 sec * 48 req/sec. 25 * 48 is 1200, times 3 is 3600. Correct.\n\nSecond phase: 2 servers * 35 sec * 48 req/sec. 35 * 48 is 1680, times 2 is 3360. Correct.\n\nTotal: 3600 + 3360 = 6960. Yes, that seems correct. I think that's the answer.\n"
+          },
+          {
+            "seed": 3,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 702,
+            "sekunden": 16.3,
+            "notizen": "Okay, let's see. The problem is about calculating the total number of requests processed by servers over a certain period. Let me break it down step by step.\n\nFirst, there are 3 servers initially. They all run for 25 seconds. Then, one server breaks down, so only 2 servers are left, and they run for another 35 seconds. I need to find the total number of requests processed during this entire time.\n\nEach server processes 48 requests per second. So, for the first part, with 3 servers running for 25 seconds, the total requests would be 3 servers multiplied by 48 requests/second multiplied by 25 seconds. Let me calculate that.\n\n3 * 48 = 144 requests per second for all three servers. Then, 144 * 25 seconds. Let me compute 144 * 25. Hmm, 144 * 25 is the same as 144 * (100/4) which is 14400 / 4 = 3600. So, 3600 requests in the first 25 seconds.\n\nThen, after one server breaks down, there are 2 servers left. They run for 35 seconds. So, the requests here would be 2 servers * 48 requests/second * 35 seconds. Let me calculate that. 2 * 48 = 96 requests per second. Then 96 * 35. Hmm, 96 * 35. Let me do 96 * 30 = 2880 and 96 * 5 = 480. Adding those together gives 2880 + 480 = 3360. So, 3360 requests in the next 35 seconds.\n\nNow, adding both parts together: 3600 + 3360. Let me add those. 3600 + 3360 = 6960. So, the total number of requests processed is 6960.\n\nWait, let me double-check my calculations to be sure. \n\nFirst part: 3 servers * 48 = 144. 144 * 25. Let me do 144 * 25. 144 * 25 is indeed 3600. Because 144 * 25 = 144 * 100 / 4 = 14400 / 4 = 3600. Correct.\n\nSecond part: 2 servers * 48 = 96. 96 * 35. Let me compute 96 * 35. 35 can be broken into 30 + 5. 96 * 30 = 2880. 96 * 5 = 480. 2880 + 480 = 3360. Correct.\n\nTotal is 3600 + 3360 = 6960. Yeah, that seems right. So the answer should be 6960.\n"
+          },
+          {
+            "seed": 4,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 800,
+            "sekunden": 18.6,
+            "notizen": "Okay, let's see. So there's a server that handles 48 requests per second. Initially, three servers are running for 25 seconds. Then one of them breaks down, and the remaining two continue for another 35 seconds. The question is asking for the total number of requests processed. Alright, let me break this down step by step.\n\nFirst, when all three servers are running, each of them is handling 48 requests per second. So, if there are three servers, the total number of requests per second would be 3 times 48. Let me calculate that. 3 multiplied by 48 is 144 requests per second. Then, they run for 25 seconds. So, the total number of requests during this first period would be 144 requests/sec multiplied by 25 seconds. Let me do that multiplication. 144 times 25. Hmm, 144 times 10 is 1440, 144 times 20 is 2880, and 144 times 5 is 720. Adding those together, 2880 + 720 is 3600. Wait, that seems right. So 144 * 25 equals 3600 requests.\n\nThen, after 25 seconds, one server goes down. So now there are two servers left. Each still handles 48 requests per second, so two servers would be 2 * 48 = 96 requests per second. They run for another 35 seconds. So the number of requests during this second period is 96 requests/sec multiplied by 35 seconds. Let me calculate that. 96 * 35. Breaking it down, 96 * 30 is 2880, and 96 * 5 is 480. Adding those gives 2880 + 480 = 3360. So that's 3360 requests during the second period.\n\nNow, to find the total number of requests, I need to add the requests from both periods. That would be 3600 (from the first 25 seconds) plus 3360 (from the next 35 seconds). Let me add those. 3600 + 3360. Well, 3600 + 3000 is 6600, and then + 360 is 6960. So the total number of requests processed is 6960.\n\nWait, let me double-check my calculations to make sure I didn't make any mistakes. First period: 3 servers * 48 req/s = 144 req/s. 144 * 25. Let me do 144 * 25 another way. 25 is a quarter of 100, so 144 * 100 = 14400, divided by 4 is 3600. Yep, that matches. Second period: 2 servers * 48 = 96 req/s. 96 * 35. 96 * 35. Let me think of 35 as 30 + 5. 96 * 30 = 2880, 96 * 5 = 480, total 3360. Then total requests 3600 + 3360 = 6960. That seems correct. I don't think I made any errors here. So the answer should be 6960.\n"
+          },
+          {
+            "seed": 5,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 799,
+            "sekunden": 18.6,
+            "notizen": "Okay, let's see. There's a server that processes 48 requests per second. So first, I need to figure out the total number of requests processed during the time the servers are running. \n\nThe problem says there are 3 servers initially. They run for 25 seconds. Then one of them breaks down, so there are 2 servers left, which then run for another 35 seconds. I need to calculate the total number of requests processed during these two periods and add them together.\n\nFirst, let's handle the first part: 3 servers running for 25 seconds. Each server processes 48 requests per second. So, for each second, the three servers together would process 3 * 48 requests. Then multiply that by the number of seconds, which is 25. \n\nSo, 3 * 48 = 144 requests per second. Then 144 * 25 seconds. Let me calculate that. 144 * 25. Hmm, 144 * 25 is the same as 144 * (100/4) = (144 / 4) * 100 = 36 * 100 = 3600. Wait, that seems right. Because 25 is a quarter of 100, so dividing 144 by 4 gives 36, then times 100 is 3600. So that's 3600 requests in the first 25 seconds.\n\nNow, the second part: after one server breaks down, there are 2 servers left. They run for 35 seconds. So similarly, 2 servers * 48 requests per second = 96 requests per second. Then multiply by 35 seconds. Let me compute that. 96 * 35. Let's break it down: 96 * 30 = 2880, and 96 * 5 = 480. Adding those together, 2880 + 480 = 3360. So that's 3360 requests in the second period.\n\nNow, adding both periods together: 3600 + 3360. Let's do that. 3600 + 3360 = 6960. So the total number of requests processed is 6960.\n\nWait, let me double-check my calculations to make sure I didn't make a mistake. \n\nFirst part: 3 servers * 48 = 144 per second. 144 * 25. Let me compute 144 * 25 another way. 144 * 25 = 144 * 20 + 144 * 5 = 2880 + 720 = 3600. Yes, that matches. \n\nSecond part: 2 servers * 48 = 96 per second. 96 * 35. Let me do 96 * 35. 96 * 35 = (100 - 4) * 35 = 100*35 - 4*35 = 3500 - 140 = 3360. Correct. \n\nAdding them: 3600 + 3360. 3600 + 3000 = 6600, then + 360 = 6960. Yep, that seems right. \n\nSo the total number of requests processed is 6960.\n"
+          },
+          {
+            "seed": 6,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 692,
+            "sekunden": 16.1,
+            "notizen": "Okay, let's see. The problem says that a server processes 48 requests per second. There are 3 servers running for 25 seconds, then one of them breaks down, and the remaining 2 continue for another 35 seconds. We need to find the total number of requests processed.\n\nFirst, I need to figure out how many requests each server handles during their respective times. Let me break it down step by step.\n\nFirst phase: All 3 servers are running for 25 seconds. Each server processes 48 requests per second. So for each server, the number of requests would be 48 requests/sec * 25 sec. Then multiply that by 3 servers since all three are working during this time.\n\nSo, 48 * 25 = 1200 requests per server. Then times 3 servers: 1200 * 3 = 3600 requests. Wait, is that right? Let me check again. 48 * 25: 48*20 is 960, and 48*5 is 240, so 960+240=1200. Yes, that's correct. Then 3 servers: 1200 * 3 = 3600. Okay, so first phase is 3600 requests.\n\nSecond phase: After 25 seconds, one server breaks down, so there are 2 servers left. They run for 35 seconds. So each of these two servers processes 48 requests/sec * 35 sec. Let me calculate that. 48 * 35. Hmm, 48*30 is 1440, and 48*5 is 240, so 1440 + 240 = 1680 requests per server. Then for two servers: 1680 * 2 = 3360 requests.\n\nNow, add the two phases together: 3600 (first phase) + 3360 (second phase) = 6960 total requests.\n\nWait, let me double-check the calculations to be sure.\n\nFirst phase: 3 servers * 25 seconds * 48 requests/sec. So 3 * 25 = 75, then 75 * 48. Let me compute 75*48. Well, 70*48 = 3360, and 5*48 = 240, so 3360 + 240 = 3600. Correct.\n\nSecond phase: 2 servers * 35 seconds * 48 requests/sec. 2 * 35 = 70, then 70 * 48. 70*40=2800, 70*8=560, so 2800+560=3360. Correct.\n\nTotal is 3600 + 3360 = 6960. Yep, that seems right. So the total number of requests processed is 6960.\n"
+          },
+          {
+            "seed": 7,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 1282,
+            "sekunden": 30.2,
+            "notizen": "Okay, let's see. The problem says that a server processes 48 requests per second. There are three servers running for 25 seconds, then one of them breaks down, and the remaining two continue for another 35 seconds. We need to find the total number of requests processed.\n\nFirst, I need to figure out how many requests each server handles during their respective times. Let me break it down step by step.\n\nSo, initially, there are three servers running for 25 seconds. Each server processes 48 requests per second. So, for each server, the number of requests would be 48 requests/second multiplied by 25 seconds. Then, since there are three servers, I have to multiply that by 3, right? Wait, no. Wait, actually, if all three servers are running together, their combined rate would be 3 times 48 per second. But maybe I need to calculate each server's contribution separately?\n\nWait, maybe I should think about the total processing power. If each server can handle 48 requests per second, then three servers together would handle 3 * 48 = 144 requests per second. Then, for the first 25 seconds, the total requests would be 144 requests/sec * 25 sec. Then, after one server breaks down, there are two servers left. So their combined rate would be 2 * 48 = 96 requests per second. Then, they run for 35 seconds, so that's 96 * 35. Then add both amounts together for the total.\n\nAlternatively, maybe I should calculate each server's individual contribution. Let me try both methods to check if they give the same result.\n\nFirst method: total requests = (3 servers * 48 req/s * 25 s) + (2 servers * 48 req/s * 35 s). Wait, but that would be 3*48*25 + 2*48*35. Alternatively, factor out the 48: 48*(3*25 + 2*35). Let me compute that.\n\nCompute 3*25 first: that's 75. Then 2*35 is 70. Adding those together: 75 + 70 = 145. Then multiply by 48. So 145 * 48. Let me calculate that. 145 * 48. Let me break it down. 100*48=4800, 40*48=1920, 5*48=240. Adding those: 4800 + 1920 = 6720, plus 240 is 6960. Wait, but 145*48 is 6960? Let me check with another method. 145*48. 145*50=7250, minus 145*2=290, so 7250 - 290 = 6960. Yes, that's correct.\n\nAlternatively, if I do the first method where each server's contribution is calculated separately. For the first 25 seconds, each of the three servers handles 48*25 requests. So three servers would be 3*(48*25). Then for the next 35 seconds, two servers each handle 48*35, so total is 2*(48*35). Adding those together: 3*48*25 + 2*4,8*35. Which is the same as 48*(3*25 + 2*35) = same as before. So that gives 6960. So that's the total number of requests.\n\nWait, but let me make sure I didn't make any arithmetic errors. Let me recalculate 3*25 + 2*35. 3*25 is 75, 2*35 is 70. 75+70=145. Then 145*48. Let me do 145*48. 145*40 is 5800, 145*8 is 1160. 5800 + 1160 = 6960. Yes, same result. So that seems correct.\n\nAlternatively, maybe I should compute each part separately. Let's see. For the first 25 seconds with three servers: 3*48=144 requests per second. 144 *25. Let's compute that. 144*25. Well, 144*10=1440, 144*20=2880, 144*5=720. So 2880 + 720 = 3600. Wait, 144*25 is 3600? Wait, 144*25 is 144*(100/4) = 14400/4 = 3600. Yes, that's correct.\n\nThen, for the next 35 seconds with two servers: 2*48=96 requests per second. 96*35. Let me calculate that. 96*30=2880, 96*5=480. So 2880 + 480 = 3360. Then total requests is 3600 + 3360 = 6960. Same result. So that seems to check out.\n\nTherefore, the total number of requests processed is 6960. I think that's the answer.\n"
+          },
+          {
+            "seed": 8,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 639,
+            "sekunden": 14.9,
+            "notizen": "Okay, let's see. So, there's a server that handles 48 requests per second. Then there are three servers running for 25 seconds, and then one of them breaks down, leaving two servers to run for another 35 seconds. The question is asking for the total number of requests processed. Hmm, I need to calculate the total requests from both periods.\n\nFirst, when all three servers are running for 25 seconds. Each server processes 48 requests per second. So, for three servers, that would be 3 times 48 requests per second. Let me write that down: 3 * 48 = 144 requests per second. Then, over 25 seconds, the total requests would be 144 * 25. Let me calculate that. 144 * 25... Well, 144 * 10 is 1440, 144 * 20 is 2880, and 144 * 5 is 720. So adding those together, 2880 + 720 = 3600. Wait, that seems right. So the first part is 3600 requests.\n\nThen, after one server breaks down, there are two servers left. So, two servers running for 35 seconds. Each server is still 48 requests per second. So, 2 * 48 = 96 requests per second. Multiply that by 35 seconds. Let me do that. 96 * 35. Hmm, 96 * 30 is 2880, and 96 * 5 is 480. Adding those gives 2880 + 480 = 3360. So the second part is 3360 requests.\n\nNow, adding both parts together: 3600 + 3360. Let me add those. 3600 + 3360 = 6960. Wait, is that correct? Let me check again. 3000 + 3000 is 6000, 600 + 360 is 960. So 6000 + 960 = 6960. Yeah, that seems right. So the total number of requests processed is 6960. Let me just make sure I didn't mix up any numbers. \n\nFirst part: 3 servers * 48 req/s = 144 req/s * 25 s = 3600. Second part: 2 servers * 48 req/s = 96 req/s * 35 s = 3360. Total is 3600 + 3360 = 6960. Yep, that seems correct. I think that's the answer.\n"
+          },
+          {
+            "seed": 9,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 1391,
+            "sekunden": 32.6,
+            "notizen": "Okay, let me try to figure out this problem. So, there's a server that processes 48 requests per second. Then, three servers are running for 25 seconds, and then one of them breaks down, leaving the other two to run for another 35 seconds. The question is asking for the total number of requests processed. Alright, let's break this down step by step.\n\nFirst, I need to understand the timeline. Initially, there are three servers operating for 25 seconds. Then, one server stops working, so only two servers are left, and they keep running for 35 seconds. Wait, but the problem says \"3 Server laufen 25 Sekunden lang, dann fällt einer aus, und die übrigen 2 laufen noch 35 Sekunden.\" Translating that, it's three servers running for 25 seconds, then one breaks down, and the remaining two run for 3,5 seconds? Wait, 35 seconds? Let me check again. The original German says \"3 Server laufen 25 Sekunden lang, dann fällt einer aus, und die übrigen 2 laufen noch 35 Sekunden.\" So, yes, 35 seconds. Okay.\n\nSo, total time is 25 seconds with three servers, then 35 seconds with two servers. The total number of requests would be the sum of requests processed during each period.\n\nBut wait, each server processes 48 requests per second. So, if there are three servers, each processing 48 requests per second, then together they process 3 * 48 requests per second. Similarly, when there are two servers, it's 2 * 48 requests per second. So, the total number of requests is (3 * 48 * 25) + (2 * 48 * 35). Let me compute that.\n\nFirst, calculate the requests during the first 25 seconds with three servers. 3 * 48 = 144 requests per second. Multiply by 25 seconds: 144 * 25. Let me compute that. 144 * 25. Well, 144 * 10 = 1440, 144 * 20 = 2880, so 144 * 25 is 2880 + 144 * 5 = 2880 + 720 = 3600. Wait, no, 144 * 25 is 144 * (20 + 5) = 144*20 + 144*5 = 2880 + 720 = 3600. Yes, that's correct.\n\nThen, the second part is two servers running for 35 seconds. 2 * 48 = 96 requests per second. Multiply by 35 seconds: 96 * 35. Let me calculate that. 96 * 35. Break it down: 96 * 30 = 2880, and 96 * 5 = 480. So total is 2880 + 480 = 3360. So, 3360 requests during the second period.\n\nNow, add the two results together: 3600 + 3360. Let's do that. 3600 + 3360 = 6960. So, the total number of requests processed is 6960.\n\nWait, let me double-check my calculations to be sure. First part: 3 servers * 48 req/s = 144 req/s. 144 * 25 seconds. 144 * 25. Alternatively, 144 * 25 can be calculated as 144 * 100 / 4 = 14400 / 4 = 3600. Yes, that's another way to get 3600. Then, second part: 2 * 48 = 96. 96 * 35. Let me do 96 * 35. 35 * 100 = 3500, minus 35 * 4 = 140, so 3500 - 140 = 3360. Wait, no, that's not the right approach. Wait, 96 is 100 - 4. So, 35 * 100 = 3500, minus 35 * 4 = 140, so 3500 - 140 = 3360. Yes, that works. So 3360. Then 3600 + 3360 = 6960. So, total requests are 6960. That seems correct.\n\nAlternatively, maybe there's another way to check. Let's compute 48 requests per second per server. So, total time is 25 + 35 = 60 seconds. But the number of servers isn't constant. So, the total requests would be the sum over each time interval. Which is exactly what I did. So, 3 servers for 25 seconds and 2 servers for 35 seconds. So, 3*48*25 + 2*48*35. Which is 48*(3*25 + 2*35). Let me compute that. 3*25 = 75, 2*35 = 70. 75 + 70 = 145. Then, 48 * 145. Let me compute 48 * 145. 48 * 100 = 4800, 48 * 40 = 1920, 48 * 5 = 240. So, 4800 + 1920 = 6720, plus 240 is 6960. Yes, same result. So that confirms it. So, the total number of requests is 6960. Therefore, the answer should be 6960.\n"
+          },
+          {
+            "seed": 10,
+            "antwort": "6960",
+            "zahl": 6960,
+            "ok": true,
+            "token": 1054,
+            "sekunden": 24.7,
+            "notizen": "Okay, let's see. The problem says a server processes 48 requests per second. There are 3 servers running for 25 seconds, then one of them goes down, and the remaining 2 continue for another 35 seconds. We need to find the total number of requests processed.\n\nFirst, I need to break down the time periods. Initially, all three servers are running for 25 seconds. Then, one server stops, so only two are left, and they run for 35 seconds. So the total time is split into two parts: 25 seconds with 3 servers and 35 seconds with 2 servers.\n\nLet me calculate each part separately. For the first part, 3 servers each handling 48 requests per second. So the total requests per second for three servers would be 3 multiplied by 48. Let me do that math: 3 * 48 = 144 requests per second. Then, over 25 seconds, that would be 144 * 25. Hmm, 144 * 25. Let me calculate that. Well, 144 * 25 is the same as 144 * 100 / 4, which is 14400 / 4 = 3600. Wait, that seems right. Alternatively, 144 * 25 = (100 * 25) + (44 * 25) = 2500 + 1100 = 3600. Yeah, that checks out.\n\nNow the second part: two servers running for 35 seconds. Each server is still 48 requests per second, so two servers would be 2 * 48 = 96 requests per second. Then over 35 seconds, that's 96 * 35. Let me compute that. 96 * 35. Maybe break it down: 96 * 30 = 2880 and 96 * 5 = 480. Adding them together gives 2880 + 480 = 3360. So that's 3360 requests.\n\nNow, adding the two parts together: 3600 (from the first 25 seconds) plus 3360 (from the next 35 seconds). Let me add those. 3600 + 3360. 3000 + 3000 is 6000, 600 + 360 is 960. So total is 6960? Wait, no. Wait, 3600 + 3360. Let me do it properly: 3600 + 3000 = 6600, then 6600 + 360 = 6960. Yes, that's correct.\n\nWait, but let me double-check the multiplication steps to make sure I didn't make a mistake there. For the first part: 3 servers * 48 requests/second = 144 requests per second. 144 * 25 seconds. Let's think of 25 as 20 + 5. 144 * 20 = 2880, 144 * 5 = 720. 2880 + 720 = 3600. That's correct.\n\nSecond part: 2 servers * 48 = 96. 96 * 35. Let's do 96 * 35. 35 is 30 + 5. 96 * 30 = 2880, 96 * 5 = 480. 2880 + 480 = 3360. Correct. Then 3600 + 3360 = 6960. So the total number of requests is 6960.\n\nWait, but maybe I should check if there's another way to compute. For example, total time for all servers? Wait, no, because the number of servers changes. So the first 25 seconds, 3 servers, then 35 seconds with 2 servers. So the total requests are indeed (3*48*25) + (2*48*35). Which is what I calculated. So 3*48*25 = 144*25=3600, and 2*48*35=96*35=3360. Total 3600+3360=6960. Yeah, that seems right. So the answer should be 6960.\n"
+          }
+        ]
+      }
+    }
+  ],
+  "gewaehlt": "sprint",
+  "unterschiedDeutlich": true
+}

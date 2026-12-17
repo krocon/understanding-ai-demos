@@ -1,0 +1,165 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Begriffskarte &amp; Zeitlupe – KI verstehen, Folge 12</title><link rel="stylesheet" href="../shared.css">
+<style>
+.nav { display:inline-block; margin-bottom:14px; font:600 14px/1 ui-monospace,monospace; text-decoration:none; }
+.nav:hover { text-decoration:underline; }
+.filters { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 18px; }
+.fbtn { font:700 14px/1 ui-monospace,monospace; padding:9px 15px; border-radius:999px; border:0; background:#fff; color:var(--muted); box-shadow:inset 0 0 0 1.5px var(--line); cursor:pointer; }
+.fbtn[aria-pressed="true"] { background:var(--ink); color:#fff; box-shadow:none; }
+.fbtn:focus-visible, a:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px; }
+.st { background:var(--card); border-radius:16px; padding:18px 20px; box-shadow:0 8px 24px rgba(20,30,50,.06); border-top:5px solid var(--z, var(--blue)); display:flex; flex-direction:column; gap:6px; }
+.st[hidden] { display:none; }
+.st .meta { display:flex; justify-content:space-between; align-items:center; gap:8px; font:700 12px/1 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.08em; color:var(--dim); }
+.st .meta > span:first-child { white-space:nowrap; }
+.st .pill { padding:4px 8px; border-radius:6px; background:#f2f3f6; color:var(--muted); font-size:11px; white-space:nowrap; }
+.st h3 { margin:4px 0 0; font-size:19px; line-height:1.2; }
+.st p { margin:0; font-size:15px; color:var(--muted); flex:1; }
+.st .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:8px; font:700 13px/1 ui-monospace,monospace; }
+.st .links a { text-decoration:none; }
+.st .links a:hover { text-decoration:underline; }
+.z0 { --z:#121214; } .z1 { --z:#1f6fb2; } .z2 { --z:#2f7d32; } .z3 { --z:#d95d1e; } .zb { --z:#7b3fa0; }
+.satz { background:#121214; color:#fff; border-radius:18px; padding:24px 28px; margin:28px 0 18px; }
+.satz .kicker { color:#ffe14d; }
+.satz p { font-size:clamp(19px,2.2vw,24px); line-height:1.4; margin:0; font-weight:700; }
+.rules { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin:0 0 28px; }
+.rule { background:var(--card); border-radius:16px; padding:18px 20px; box-shadow:0 8px 24px rgba(20,30,50,.06); }
+.rule b { display:block; font-size:18px; margin-bottom:6px; }
+.rule span { color:var(--muted); font-size:15px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:0 0 18px; }
+.stat { background:var(--card); border-radius:14px; padding:14px 16px; box-shadow:0 6px 18px rgba(20,30,50,.05); }
+.stat small { display:block; font:700 11px/1 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+.stat b { display:block; font:800 22px/1.2 ui-monospace,monospace; margin-top:6px; white-space:nowrap; }
+.table-wrapper { overflow:auto; max-inline-size:100%; max-block-size:min(540px,72vh); container-type:inline-size; background:var(--card); border-radius:16px; box-shadow:0 10px 30px rgba(20,30,50,.07); }
+.table-wrapper:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+table { width:100%; border-collapse:separate; border-spacing:0; font-size:14.5px; --l-zeit:"Zeit"; --l-in:"Eingabe"; --l-out:"Ausgabe"; --l-what:"Bestellung"; --l-res:"Ergebnis"; }
+caption { text-align:left; padding:16px 20px 10px; font:700 13px/1.3 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.12em; color:var(--dim); }
+thead { position:sticky; inset-block-start:0; z-index:2; background:#f5f6f8; }
+th, td { text-align:left; padding:10px 14px; border-bottom:1px solid #e6e7ec; vertical-align:top; }
+thead th { font:700 12px/1 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+tbody th { position:sticky; inset-inline-start:0; z-index:1; background:#fff; font:800 14px/1.3 ui-monospace,monospace; white-space:nowrap; }
+td.num { font-family:ui-monospace,Menlo,monospace; text-align:right; white-space:nowrap; }
+tr.hl td, tr.hl th { background:#fff8e1; }
+tr.err td:last-child { color:var(--red); font-weight:700; }
+tr.ok td:last-child { color:var(--green); font-weight:700; }
+@container (width < 680px) {
+  table, caption, thead, tbody, tr, th, td { display:block; }
+  thead { display:none; }
+  tr { margin:0 12px 12px; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#fff; }
+  tbody th { position:sticky; inset-block-start:0; z-index:2; background:#f2f3f6; border-bottom:1px solid var(--line); }
+  td { border-bottom:1px solid #f0f1f4; text-align:left !important; }
+  td:last-child { border-bottom:0; }
+  td:nth-child(2)::before { content:var(--l-zeit) ": "; font-weight:700; color:var(--dim); }
+  td:nth-child(3)::before { content:var(--l-in) ": "; font-weight:700; color:var(--dim); }
+  td:nth-child(4)::before { content:var(--l-out) ": "; font-weight:700; color:var(--dim); }
+  td:nth-child(5)::before { content:var(--l-what) ": "; font-weight:700; color:var(--dim); }
+  td:nth-child(6)::before { content:var(--l-res) ": "; font-weight:700; color:var(--dim); }
+}
+</style></head><body>
+<a class="nav" href="../index.html">← Alle Demos</a>
+<div class="kicker">KI verstehen · Folge 12 · Finale</div>
+<h1>Begriffskarte &amp; echte Sitzung in Zeitlupe</h1>
+<p class="lead">Alle 12 Stationen der Hauptserie plus Bonusfolge 13 – sortiert nach den 3 Zonen – und darunter das komplette echte 14-Aufrufe-Protokoll vom 13.11.2026.</p>
+
+<div class="filters" role="group" aria-label="Nach Zone filtern">
+  <button class="fbtn" data-zone="all" aria-pressed="true">Alle (13)</button>
+  <button class="fbtn" data-zone="z1" aria-pressed="false">Zone 1 · Im Modell (F2–6)</button>
+  <button class="fbtn" data-zone="z2" aria-pressed="false">Zone 2 · Ums Modell (F7–9)</button>
+  <button class="fbtn" data-zone="z3" aria-pressed="false">Zone 3 · Der Agent (F10–12)</button>
+  <button class="fbtn" data-zone="zb" aria-pressed="false">Zugabe (Bonus 13)</button>
+</div>
+
+<div class="grid" id="map"></div>
+
+<div class="satz">
+  <div class="kicker">Der eine Satz · Endfassung</div>
+  <p>Ein Sprachmodell berechnet immer nur das nächste Token. Alles, was intelligent wirkt – Gedächtnis, Nachdenken, Wissen, Werkzeuge, Agenten –, entsteht durch das Programm außen herum.</p>
+</div>
+
+<div class="rules">
+  <div class="rule"><b>1. Kontext vor Prompt</b><span>Entscheidend ist nicht die geschickteste Formulierung, sondern welche Dateien, Fakten und Werkzeuge im Kontext liegen.</span></div>
+  <div class="rule"><b>2. Prüfen statt glauben</b><span>Plausibel ist nicht wahr – erst echte Messwerte (Tests, Compiler, Quellen, Gegenläufe) bringen Wirklichkeit in die Schleife.</span></div>
+  <div class="rule"><b>3. Rechte bewusst vergeben</b><span>Das Modell schreibt nur Text; dein Programm führt aus. Sandbox, Berechtigungen, Git und Rückfragen bestimmen die Sicherheit.</span></div>
+</div>
+
+<h2>Echte Sitzung vom 13.11.2026 · 14 Aufrufe</h2>
+<div class="stats">
+  <div class="stat"><small>Modellaufrufe</small><b>14</b></div>
+  <div class="stat"><small>Werkzeugaufrufe</small><b>14</b></div>
+  <div class="stat"><small>Eingabe gesamt</small><b>1,24 Mio.</b></div>
+  <div class="stat"><small>Ausgabe gesamt</small><b>16.200</b></div>
+  <div class="stat"><small>Thinking</small><b>27,4 s</b></div>
+  <div class="stat"><small>Tests &amp; Kosten</small><b>83 · 2,46 $</b></div>
+</div>
+
+<div tabindex="0" role="region" aria-labelledby="sitzung-cap" class="table-wrapper">
+  <table>
+    <caption id="sitzung-cap">Claude Code v2.1.323 · 13.11.2026 · 2 min 30 s · 0 Rückfragen (0 RAG, 0 MCP-Aufrufe, 0 Subagenten)</caption>
+    <thead>
+      <tr><th>Aufruf</th><th>Zeit</th><th class="num">Eingabe (Tok.)</th><th class="num">Ausgabe</th><th>Was das Modell bestellt</th><th>Ergebnis</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<div class="note">Echt: Alle Zahlen, Zeitstempel und Ergebnisse stammen direkt aus dem JSONL-Protokoll der Leitaufgabe (siehe sitzung-001-bilanz.json).</div>
+
+<script>
+const STATIONS = [
+  { n:'Folge 1', z:'z0', zone:'Überblick', t:'Die Leitaufgabe', d:'Ein Satz an Claude Code, 2:30 Min., 14 Aufrufe, 83 grüne Tests – Landkarte der 3 Zonen.', yt:'https://youtu.be/2fvGI05sScQ' },
+  { n:'Folge 2', z:'z1', zone:'Zone 1 · Im Modell', t:'Token', d:'Text wird in nummerierte Stücke zerlegt; das Modell berechnet immer genau ein nächstes Token.', yt:'https://youtu.be/cz_UC1ksyMA', demo:'../02-token/tokenizer.html', demoLabel:'Tokenizer-Demo' },
+  { n:'Folge 3', z:'z1', zone:'Zone 1 · Im Modell', t:'Embeddings', d:'Jedes Token wird zu einem Koordinaten-Vektor; Bedeutung entsteht erst im Abstand zueinander.', yt:'https://youtu.be/ZHGXVDUrodk', demo:'../03-embeddings/raum-3d.html', demoLabel:'3D-Raum' },
+  { n:'Folge 4', z:'z1', zone:'Zone 1 · Im Modell', t:'Attention', d:'Der Trick im Transformer: Jedes Token sammelt je nach Zusammenhang Gewicht von anderen Token.', yt:'https://youtu.be/cTajx3xA5Kc', cli:'npm run attention' },
+  { n:'Folge 5', z:'z1', zone:'Zone 1 · Im Modell', t:'Training', d:'Milliarden Gewichte entstehen durch Vorhersage, Fehler messen und winzige Korrekturschritte.', yt:'https://youtu.be/OUiQnRh75ow', cli:'npm run training' },
+  { n:'Folge 6', z:'z1', zone:'Zone 1 · Im Modell', t:'Temperatur & Halluzination', d:'Das Modell zieht aus Wahrscheinlichkeiten – warum es kreativ klingt und plausibel erfindet.', yt:'https://youtu.be/YT8YVBqJmyw', cli:'npm run wahrscheinlichkeit' },
+  { n:'Folge 7', z:'z2', zone:'Zone 2 · Ums Modell', t:'Kontext', d:'Das Modell ist zustandslos; das Programm schickt bei jeder Runde den gesamten Verlauf mit.', yt:'https://youtu.be/ftUC7O48YAw', cli:'npm run kontext' },
+  { n:'Folge 8', z:'z2', zone:'Zone 2 · Ums Modell', t:'Reasoning', d:'Zwischennotizen (Thinking) nutzen dieselbe Token-Schleife: mehr Zwischenschritte, höhere Trefferquote.', yt:'https://youtu.be/twWNdQ0ejsc', cli:'npm run reasoning' },
+  { n:'Folge 9', z:'z2', zone:'Zone 2 · Ums Modell', t:'RAG', d:'Suche von außen holt passende Abschnitte aus Dokumenten und kopiert sie vorab in den Kontext.', yt:'https://youtu.be/68QSIwljxbU', cli:'npm run rag' },
+  { n:'Folge 10', z:'z3', zone:'Zone 3 · Der Agent', t:'Tools & MCP', d:'Das Modell bittet per strukturiertem Text (tool_use), das Programm handelt; MCP normt den Stecker.', yt:'https://youtu.be/xN-J0t3LeIE', cli:'npm run tools' },
+  { n:'Folge 11', z:'z3', zone:'Zone 3 · Der Agent', t:'Agenten', d:'Eine while-Schleife mit Werkzeugen, Subagenten, 4 Schutzringen und Schutz vor Prompt Injection.', yt:'https://youtu.be/BPfSkQaIBoU', cli:'npm run agent' },
+  { n:'Folge 12', z:'z3', zone:'Zone 3 · Der Agent', t:'Finale in Zeitlupe', d:'Alle Stationen im Zusammenspiel an der echten 14-Aufrufe-Sitzung – ehrliche Bilanz und 3 Regeln.', yt:'https://youtu.be/uluZryurfxM' },
+  { n:'Bonus 13', z:'zb', zone:'Zugabe', t:'Bild, Stimme & Video', d:'Diffusion (Entrauschen), Cross-Attention, Text-to-Video, TTS/Whisper und die Code-Pipeline dieser Serie.', yt:'https://youtu.be/N5Q9EmIUDS8', demo:'../13-bild-video/diffusion.html', demoLabel:'Diffusion-Demo' },
+];
+const CALLS = [
+  [1,'0:02','39.940','140','Bash: Dateien zum MCP-Server auflisten, CLAUDE.md prüfen','30 Dateien, keine CLAUDE.md',''],
+  [2,'0:05','40.575','176','Bash: 10 Dateien auf einmal ausgeben','Output too large (80,6 KB), abgelegt',''],
+  [3,'0:07','41.797','153','Read: abgelegte Ausgabedatei lesen','92.629 Zeichen',''],
+  [4,'0:11','80.802','380','(Thinking 0,6 s) Bash: grep nach Typen','Fehler (Exit code 1)','err'],
+  [5,'0:15','81.218','293','Bash: git grep, dieselbe Suche','Treffer in der API',''],
+  [6,'0:19','84.196','416','Bash: Ausschnitte der API-Routen lesen','21.631 Zeichen',''],
+  [7,'0:34','93.337','1.361','(Thinking 12,3 s) Bash: Client-Test & Doku lesen','5.893 Zeichen',''],
+  [8,'0:35–1:37','97.134','8.616','Write: 211 Zeilen; Bash: 5 Dateien ändern + Tests','1:42: 1 failed, 82 passed','hl err'],
+  [9,'1:44','106.708','133','Bash: Testdatei test/stdio.test.ts lesen','4.475 Zeichen',''],
+  [10,'1:55','108.596','1.496','Bash: Skript passt Test auf 5 Werkzeuge an','ok',''],
+  [11,'1:58','110.341','377','Bash: Import ergänzen, formatieren, alle Tests','2:04: 83 passed','hl ok'],
+  [12,'2:08','111.350','386','(Thinking 2,0 s) Bash: Diff der Doku prüfen','21.479 Zeichen',''],
+  [13,'2:18','123.050','1.121','(Thinking 3,8 s) Bash: git checkout Doku, sauber neu','ok',''],
+  [14,'2:30','125.465','1.022','(Thinking 8,7 s) keine Bestellung: Abschlussbericht','fertig','ok'],
+];
+
+const mapEl = document.getElementById('map');
+mapEl.innerHTML = STATIONS.map(s => `
+  <article class="st ${s.z}" data-zone="${s.z}">
+    <div class="meta"><span>${s.n}</span><span class="pill">${s.zone}</span></div>
+    <h3>${s.t}</h3>
+    <p>${s.d}</p>
+    <div class="links">
+      <a href="${s.yt}" target="_blank" rel="noopener">▶ Video</a>
+      ${s.demo ? `<a href="${s.demo}">↗ ${s.demoLabel}</a>` : ''}
+      ${s.cli ? `<span class="mono" style="color:var(--dim)">${s.cli}</span>` : ''}
+    </div>
+  </article>`).join('');
+
+document.getElementById('rows').innerHTML = CALLS.map(([nr, z, i, o, w, r, cls]) =>
+  `<tr class="${cls}"><th>#${nr}</th><td>${z}</td><td class="num">${i}</td><td class="num">${o}</td><td>${w}</td><td>${r}</td></tr>`
+).join('');
+
+document.querySelectorAll('.fbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const z = btn.dataset.zone;
+    document.querySelectorAll('.fbtn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('#map .st').forEach(card => {
+      card.hidden = z !== 'all' && card.dataset.zone !== z;
+    });
+  });
+});
+</script></body></html>

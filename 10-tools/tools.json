@@ -1,0 +1,43 @@
+{
+  "datum": "2026-12-05",
+  "modell": "qwen3:8b",
+  "ordner": "beispiel",
+  "frage": "Wie viele Dateien liegen im Ordner beispiel? Antworte kurz auf Deutsch in einem Satz.",
+  "frage_kurz": "Wie viele Dateien liegen im Ordner beispiel?",
+  "werkzeug": {
+    "name": "count_files",
+    "description": "Zählt die Dateien in einem Verzeichnis und gibt die Anzahl zurück.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Pfad zum Verzeichnis"
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  "aufruf1": {
+    "name": "count_files",
+    "arguments": {
+      "path": "beispiel"
+    },
+    "prompt_token": 179,
+    "eval_token": 21
+  },
+  "ergebnis_echt": 4,
+  "antwort_echt": "Im Ordner beispiel liegen 4 Dateien.",
+  "aufruf2_echt": {
+    "prompt_token": 221,
+    "eval_token": 13
+  },
+  "ergebnis_falsch": 999,
+  "antwort_falsch": "Im Ordner beispiel liegen 999 Dateien.",
+  "aufruf2_falsch": {
+    "prompt_token": 223,
+    "eval_token": 15
+  }
+}

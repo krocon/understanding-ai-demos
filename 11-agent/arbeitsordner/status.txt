@@ -1,0 +1,2 @@
+Letzter Lauf: 2026-12-16 09:00
+Ergebnis: 12 Jobs ok, 1 Job pausiert (nightly-export)

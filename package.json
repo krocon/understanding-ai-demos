@@ -2,16 +2,23 @@
   "name": "understanding-ai-demos",
   "private": true,
   "type": "module",
-  "description": "Demos zur Videoserie „KI verstehen – vom Token zum Agenten“",
+  "description": "Demos zur Videoserie „KI verstehen – vom Token zum Agenten“ (Folge 1–12 + Bonus 13)",
   "scripts": {
-    "tokens": "node 02-token/tokenize.mjs",
     "start": "npx -y serve .",
+    "tokens": "node 02-token/tokenize.mjs",
     "begriffe": "node 03-embeddings/begriffe.mjs",
     "begriffe:vergleich": "node 03-embeddings/begriffe-vergleich.mjs",
     "begriffe:gruppen": "node 03-embeddings/begriffe-gruppen.mjs",
     "attention": "node 04-attention/mini-attention.mjs",
     "training": "node 05-training/mini-netz.mjs",
-    "wahrscheinlichkeit": "node 06-wahrscheinlichkeit/naechstes-token.mjs"
+    "wahrscheinlichkeit": "node 06-wahrscheinlichkeit/naechstes-token.mjs",
+    "kontext": "node 07-kontext/drei-runden.mjs",
+    "reasoning": "node 08-reasoning/mit-und-ohne.mjs",
+    "rag": "node 09-rag/rag-lauf.mjs",
+    "tools": "node 10-tools/eine-runde.mjs",
+    "mcp": "node 10-tools/mcp-lauf.mjs",
+    "agent": "node 11-agent/mini-agent.mjs",
+    "injection": "node 11-agent/injection-lauf.mjs"
   },
   "dependencies": {
     "gpt-tokenizer": "^4.1.2"

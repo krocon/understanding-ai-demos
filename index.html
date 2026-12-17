@@ -1,14 +1,44 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KI verstehen – Demos</title><link rel="stylesheet" href="shared.css">
-<style>.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; } .card { display:block; text-decoration:none; color:inherit; transition:transform .15s; } .card:hover { transform:translateY(-3px); } .card b { display:block; font-size:20px; margin:6px 0; } .card span { color:var(--muted); }</style></head><body>
+<title>KI verstehen – Demos (Folge 1–12 + Bonus 13)</title><link rel="stylesheet" href="shared.css">
+<style>
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+.card { display:block; text-decoration:none; color:inherit; transition:transform .15s; }
+a.card:hover { transform:translateY(-3px); }
+a.card:focus-visible, a:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+.card b { display:block; font-size:20px; margin:6px 0; }
+.card span { color:var(--muted); }
+.cli-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; margin-top:14px; }
+.cli { background:var(--card); border-radius:16px; padding:16px 18px; box-shadow:0 8px 24px rgba(20,30,50,.06); display:flex; flex-direction:column; gap:6px; }
+.cli .top { display:flex; justify-content:space-between; align-items:center; gap:8px; font:700 12px/1 ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); }
+.cli b { font-size:18px; }
+.cli p { margin:0; font-size:15px; color:var(--muted); flex:1; }
+.cli code { display:inline-block; margin-top:6px; padding:5px 9px; border-radius:8px; background:#f2f3f6; font:700 13px/1.2 ui-monospace,Menlo,monospace; color:var(--ink); align-self:flex-start; }
+</style></head><body>
 <div class="kicker">Videoserie · KI verstehen – vom Token zum Agenten</div>
 <h1>Demos zum Anfassen</h1>
-<p class="lead">Die Grafiken aus den Videos zum Ausprobieren. Alles läuft im Browser, ohne Anmeldung und ohne Server.</p>
-<h2>Folge 2 · Token</h2>
+<p class="lead">Alle Grafiken, interaktiven Browser-Demos und lokalen Modell-Skripte zur 12-teiligen Serie plus Bonusfolge 13. Die Browser-Demos laufen direkt ohne Anmeldung und ohne Server.</p>
+
+<h2>Interaktive Browser-Demos</h2>
 <div class="grid">
-  <a class="card" href="02-token/tokenizer.html"><div class="kicker">Demo</div><b>Tokenizer</b><span>Eigenen Text in Token zerlegen, mit Nummern und Zählung.</span></a>
-  <a class="card" href="02-token/schleife.html"><div class="kicker">Diagramm</div><b>Die Token-Schleife</b><span>Ein Durchlauf, ein Token – Schritt für Schritt.</span></a>
+  <a class="card" href="02-token/tokenizer.html"><div class="kicker">Folge 2 · Demo</div><b>Tokenizer (o200k_base)</b><span>Eigenen Text in Token zerlegen, mit echten Nummern und Zählung.</span></a>
+  <a class="card" href="02-token/schleife.html"><div class="kicker">Folge 2 · Diagramm</div><b>Die Token-Schleife</b><span>Ein Durchlauf, ein Token – Schritt für Schritt bis &lt;Ende&gt;.</span></a>
+  <a class="card" href="03-embeddings/raum-3d.html"><div class="kicker">Folge 3 · Diagramm</div><b>Bedeutung im 3D-Raum</b><span>Ein drehbarer 3D-Raum – und warum echte Vektoren Hunderte Dimensionen haben.</span></a>
+  <a class="card" href="12-finale/begriffskarte.html"><div class="kicker">Folge 12 · Übersicht</div><b>Begriffskarte &amp; Zeitlupe</b><span>Alle 13 Stationen nach Zonen, die 3 Praxisregeln und das echte 14-Aufrufe-Protokoll.</span></a>
+  <a class="card" href="13-bild-video/diffusion.html"><div class="kicker">Bonus 13 · Demo</div><b>Diffusion &amp; Whisper</b><span>Schrittweise entrauschen (100 % → 0 %) oder verrauschen + echter Whisper-Auszug.</span></a>
 </div>
-<h2>Folge 3 · Embeddings</h2>
-<div class="grid"><a class="card" href="03-embeddings/raum-3d.html"><div class="kicker">Diagramm</div><b>Bedeutung als Ort im Raum</b><span>Ein drehbarer 3D-Raum – und warum er stark vereinfacht ist.</span></a></div>
+
+<h2>CLI-Demos mit lokalen Modellen (Node.js &amp; Ollama)</h2>
+<div class="cli-list">
+  <div class="cli"><div class="top"><span>Folge 3 · Embeddings</span><a href="https://youtu.be/ZHGXVDUrodk" target="_blank" rel="noopener">▶ Video</a></div><b>20 Begriffe im Vergleich</b><p>Echte Kosinus-Ähnlichkeiten mit <code>bge-m3</code> über Ollama (plus Präfix- und Sprachvergleich).</p><code>npm run begriffe</code></div>
+  <div class="cli"><div class="top"><span>Folge 4 · Attention</span><a href="https://youtu.be/cTajx3xA5Kc" target="_blank" rel="noopener">▶ Video</a></div><b>Attention nachgerechnet</b><p>5 Token, 4 Zahlen je Vektor in JS – plus echte Gewichte aus GPT-2 small (PyTorch).</p><code>npm run attention</code></div>
+  <div class="cli"><div class="top"><span>Folge 5 · Training</span><a href="https://youtu.be/OUiQnRh75ow" target="_blank" rel="noopener">▶ Video</a></div><b>Mini-Netz lernt Wellenlinie</b><p>Vorhersage, Fehler messen, Gewichte anpassen – live im Terminal nachvollzogen.</p><code>npm run training</code></div>
+  <div class="cli"><div class="top"><span>Folge 6 · Wahrscheinlichkeit</span><a href="https://youtu.be/YT8YVBqJmyw" target="_blank" rel="noopener">▶ Video</a></div><b>Nächstes Token &amp; Temperatur</b><p>Echte Token-Verteilung bei 3 Temperaturen gegen lokales <code>llama3.2</code>.</p><code>npm run wahrscheinlichkeit</code></div>
+  <div class="cli"><div class="top"><span>Folge 7 · Kontext</span><a href="https://youtu.be/ftUC7O48YAw" target="_blank" rel="noopener">▶ Video</a></div><b>3 Runden mit &amp; ohne Verlauf</b><p>Warum das Modell zustandslos ist und das „Gedächtnis“ nur eine Liste im Programm ist.</p><code>npm run kontext</code></div>
+  <div class="cli"><div class="top"><span>Folge 8 · Reasoning</span><a href="https://youtu.be/twWNdQ0ejsc" target="_blank" rel="noopener">▶ Video</a></div><b>10× ohne vs. 10× mit Thinking</b><p>Dieselben Aufgaben ohne und mit <code>think: true</code> gegen lokales <code>qwen3:8b</code>.</p><code>npm run reasoning</code></div>
+  <div class="cli"><div class="top"><span>Folge 9 · RAG</span><a href="https://youtu.be/68QSIwljxbU" target="_blank" rel="noopener">▶ Video</a></div><b>Ohne vs. mit RAGLab</b><p>Direkte Ollama-Antwort gegen Retrieval-Suche in <a href="https://github.com/krocon/rag-lab" target="_blank" rel="noopener">RAGLab</a> inkl. echter Fehlfrage.</p><code>npm run rag</code></div>
+  <div class="cli"><div class="top"><span>Folge 10 · Tools &amp; MCP</span><a href="https://youtu.be/xN-J0t3LeIE" target="_blank" rel="noopener">▶ Video</a></div><b>Tool Calling roh &amp; MCP stdio</b><p>Echtes Ergebnis 4 vs. Gegenlauf 999 (<code>tools</code>) sowie JSON-RPC gegen RAGLab-MCP (<code>mcp</code>).</p><code>npm run tools · npm run mcp</code></div>
+  <div class="cli"><div class="top"><span>Folge 11 · Agenten</span><a href="https://youtu.be/BPfSkQaIBoU" target="_blank" rel="noopener">▶ Video</a></div><b>98-Zeilen-Agent &amp; Prompt Injection</b><p>Eigener Mini-Agent mit 3 Werkzeugen sowie ungeschützter vs. geschützter Injection-Lauf.</p><code>npm run agent · npm run injection</code></div>
+</div>
+
+<div class="note">Projekt der Leitaufgabe: <a href="https://github.com/krocon/rag-lab" target="_blank" rel="noopener">github.com/krocon/rag-lab</a> · Folge 1: <a href="https://youtu.be/2fvGI05sScQ" target="_blank" rel="noopener">Was passiert, wenn Claude Code eine Aufgabe bekommt?</a></div>
 </body></html>

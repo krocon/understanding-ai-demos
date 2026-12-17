@@ -1,0 +1,78 @@
+{
+  "model": "llama3.2",
+  "options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_predict": 60
+  },
+  "runden": [
+    {
+      "titel": "Runde 1",
+      "nachrichten": [
+        {
+          "role": "user",
+          "content": "Ich heiße Marc und baue gerade eine Tabelle."
+        }
+      ],
+      "token": 37,
+      "antwort": "Hallo Marc!\n\nDas klingt nach einem spannenden Projekt! Eine Tabelle zu bauen, kann ein wichtiger Schritt in vielen verschiedenen Bereichen sein, wie zum Beispiel in der Datenanalyse, im Programmieren oder in der Datenvisualisierung.\n\nWas genau möchtest du"
+    },
+    {
+      "titel": "Runde 2 ohne Verlauf",
+      "nachrichten": [
+        {
+          "role": "user",
+          "content": "Wie heiße ich?"
+        }
+      ],
+      "token": 30,
+      "antwort": "Ich bin ein KI-Modell, daher habe ich keinen persönlichen Namen. Ich bin hier, um dir zu helfen und deine Fragen zu beantworten. Wie kann ich dir heute helfen?"
+    },
+    {
+      "titel": "Runde 2 mit Verlauf",
+      "nachrichten": [
+        {
+          "role": "user",
+          "content": "Ich heiße Marc und baue gerade eine Tabelle."
+        },
+        {
+          "role": "assistant",
+          "content": "Hallo Marc!\n\nDas klingt nach einem spannenden Projekt! Eine Tabelle zu bauen, kann ein wichtiger Schritt in vielen verschiedenen Bereichen sein, wie zum Beispiel in der Datenanalyse, im Programmieren oder in der Datenvisualisierung.\n\nWas genau möchtest du"
+        },
+        {
+          "role": "user",
+          "content": "Wie heiße ich?"
+        }
+      ],
+      "token": 112,
+      "antwort": "Entschuldigung! Du hast mich gefragt, wie ich dich heiße, aber du hast nicht gesagt, wie du heißt. Du hast nur gesagt, dass du Marc bist und eine Tabelle baust."
+    },
+    {
+      "titel": "Runde 3 mit Verlauf",
+      "nachrichten": [
+        {
+          "role": "user",
+          "content": "Ich heiße Marc und baue gerade eine Tabelle."
+        },
+        {
+          "role": "assistant",
+          "content": "Hallo Marc!\n\nDas klingt nach einem spannenden Projekt! Eine Tabelle zu bauen, kann ein wichtiger Schritt in vielen verschiedenen Bereichen sein, wie zum Beispiel in der Datenanalyse, im Programmieren oder in der Datenvisualisierung.\n\nWas genau möchtest du"
+        },
+        {
+          "role": "user",
+          "content": "Wie heiße ich?"
+        },
+        {
+          "role": "assistant",
+          "content": "Entschuldigung! Du hast mich gefragt, wie ich dich heiße, aber du hast nicht gesagt, wie du heißt. Du hast nur gesagt, dass du Marc bist und eine Tabelle baust."
+        },
+        {
+          "role": "user",
+          "content": "Und was baue ich gerade?"
+        }
+      ],
+      "token": 176,
+      "antwort": "Du hast erwähnt, dass du gerade eine Tabelle baust. Was genau ist es, das du baust? Eine Tabelle im Sinne von einer Datenbank oder eine Tabelle im Sinne von einem Tabellenbild? Oder vielleicht ein anderes Projekt, bei dem du eine"
+    }
+  ]
+}

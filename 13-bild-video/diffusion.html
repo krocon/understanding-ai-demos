@@ -1,0 +1,340 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diffusion &amp; Whisper – KI verstehen, Bonusfolge 13</title><link rel="stylesheet" href="../shared.css">
+<style>
+.nav { display:inline-block; margin-bottom:14px; font:600 14px/1 ui-monospace,monospace; text-decoration:none; }
+.nav:hover { text-decoration:underline; }
+.layout { display:grid; grid-template-columns:minmax(280px,420px) 1fr; gap:26px; align-items:start; }
+@media (max-width:860px){ .layout { grid-template-columns:1fr; } }
+.frame { background:#121214; border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:10px; }
+canvas#view { width:100%; aspect-ratio:1/1; display:block; border-radius:10px; image-rendering:pixelated; background:#1c1d22; }
+.hud { display:flex; justify-content:space-between; align-items:center; font:700 13px/1 ui-monospace,monospace; color:#e6e7ec; padding:2px 4px; }
+.hud b { color:#ffe14d; }
+.prompt-bar { background:#edf4fc; border:1.5px solid #b9d5f2; border-radius:12px; padding:11px 14px; font-size:15px; margin-bottom:16px; }
+.prompt-bar small { display:inline-block; font:700 11px/1 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.1em; background:var(--blue); color:#fff; padding:4px 8px; border-radius:6px; margin-right:8px; }
+.modes { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.modes button { font-size:14px; padding:9px 15px; }
+.modes button[aria-pressed="false"] { background:#fff; color:var(--blue); box-shadow:inset 0 0 0 2px var(--blue); }
+.slider-row { margin:14px 0 18px; }
+.slider-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:6px; }
+.slider-head label { font:700 15px/1.2 system-ui,sans-serif; }
+.slider-head output { font:700 14px/1 ui-monospace,monospace; color:var(--blue); }
+
+/* Brand-consistent native range slider (with progress() + calc() fallback) */
+input[type="range"] {
+  --slider-track-size: 0.55rem;
+  --slider-thumb-size: 1.35rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: #c8cbd2;
+  --slider-fill-color: var(--blue);
+  --slider-thumb-color: var(--blue);
+  --slider-direction: to right;
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 50);
+  --control-value: attr(value type(<number>), 0);
+  --slider-progress: calc(progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%);
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type="range"] {
+    --slider-progress: calc((var(--control-value) - var(--attr-min)) / (var(--attr-max) - var(--attr-min)) * 100%);
+  }
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(var(--slider-direction), var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #fff;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 2px 6px rgba(18,18,20,.25);
+}
+input[type="range"]::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+input[type="range"]::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+input[type="range"]::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #fff;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+}
+input[type="range"]:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+.bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+#explain { background:#f5f6f8; border-radius:12px; padding:14px 16px; color:var(--ink); min-height:66px; }
+#explain b { display:block; margin-bottom:3px; }
+.strip { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:18px; }
+@media (max-width:640px){ .strip { grid-template-columns:repeat(3,1fr); } }
+.snap { padding:8px; border-radius:12px; background:#f5f6f8; border:2px solid transparent; cursor:pointer; text-align:center; font:700 12px/1.2 ui-monospace,monospace; color:var(--muted); display:flex; flex-direction:column; gap:6px; }
+.snap canvas { width:100%; aspect-ratio:1/1; border-radius:7px; image-rendering:pixelated; display:block; }
+.snap[aria-current="step"] { border-color:var(--blue); background:#eaf3fc; color:var(--ink); }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin-top:24px; }
+pre.json { margin:12px 0 0; padding:14px 16px; border-radius:12px; background:#121214; color:#e6e7ec; font:500 13.5px/1.55 ui-monospace,Menlo,monospace; overflow:auto; }
+pre.json .hl { color:#ffe14d; font-weight:700; }
+.pipe { display:grid; gap:10px; margin-top:12px; }
+.pipe div { display:flex; justify-content:space-between; gap:12px; padding:10px 14px; border-radius:10px; background:#f5f6f8; font-size:15px; }
+.pipe b { font-family:ui-monospace,monospace; color:var(--blue); white-space:nowrap; }
+</style></head><body>
+<a class="nav" href="../index.html">← Alle Demos</a>
+<div class="kicker">KI verstehen · Bonusfolge 13 · Bild, Stimme &amp; Video</div>
+<h1>Diffusion: Vom Rauschen zum Bild</h1>
+<p class="lead">Ein Full-HD-Bild hat über 2 Millionen Pixel – zu viel, um es wie Text Pixel für Pixel zu raten. Diffusionsmodelle lernen im Training, Bilder schrittweise zu verrauschen, und drehen den Vorgang bei der Generierung um.</p>
+
+<div class="card">
+  <div class="layout">
+    <div class="frame">
+      <canvas id="view" width="240" height="240" aria-label="Visualisierung der Diffusionsschritte"></canvas>
+      <div class="hud"><span id="hud-step">Schritt 0 / 50</span><b id="hud-noise">100 % Rauschen</b></div>
+    </div>
+    <div>
+      <div class="prompt-bar"><small>Prompt → Cross-Attention</small>„Rote Kaffeetasse auf einem Holztisch im warmen Morgenlicht“</div>
+      <div class="modes" role="group" aria-label="Richtung wählen">
+        <button id="m-gen" aria-pressed="true">Generierung (rückwärts · 100 % → 0 %)</button>
+        <button id="m-train" aria-pressed="false">Training (vorwärts · 0 % → 100 %)</button>
+      </div>
+      <div class="slider-row">
+        <div class="slider-head">
+          <label for="step-slider">Diffusionsschritt</label>
+          <output id="step-out" for="step-slider">Schritt 0 · 100 % Rauschen</output>
+        </div>
+        <input type="range" id="step-slider" min="0" max="50" step="1" value="0" aria-valuetext="Schritt 0 von 50, 100 Prozent Rauschen">
+      </div>
+      <div class="bar">
+        <button id="play">Abspielen</button>
+        <button class="ghost" id="plus">+5 Schritte</button>
+        <button class="ghost" id="reset">Zurück</button>
+      </div>
+      <div id="explain" aria-live="polite"></div>
+      <div class="strip" id="strip" aria-label="Fünf Schlüssel-Schritte"></div>
+    </div>
+  </div>
+  <div class="note">Schema: Veranschaulicht das Prinzip des schrittweisen Entrauschens im Browser. Ein echtes Diffusionsmodell arbeitet im über 60× kleineren Latent Space mit gelernten Gewichten und Cross-Attention (Video: <a href="https://youtu.be/N5Q9EmIUDS8" target="_blank" rel="noopener">Bonusfolge 13</a>).</div>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <div class="kicker">Echt · Folge 1 · Kapitel 001</div>
+    <h2 style="margin-top:0">Whisper-JSON (inkl. „Klot Code“)</h2>
+    <p style="margin:0;color:var(--muted)">So liefert Whisper (Speech-to-Text, Modell <code>base</code>) sekundengenaue Wort-Zeitstempel für den Beat-Sync dieser Serie – aus <code>whisper-auszug-f01.json</code>:</p>
+    <pre class="json">{ "word": "Moin!",  "start": 0.00, "end": 0.30 }
+{ "word": "Das",    "start": 0.76, "end": 0.88 }
+{ "word": "eben",   "start": 0.88, "end": 1.24 }
+{ "word": "war",    "start": 1.24, "end": 1.50 }
+<span class="hl">{ "word": "Klot",   "start": 1.50, "end": 1.92 }</span>
+{ "word": "Code.",  "start": 1.92, "end": 2.16 }</pre>
+  </div>
+  <div class="card">
+    <div class="kicker">Hinter den Kulissen · 211.979 Frames</div>
+    <h2 style="margin-top:0">Die hybride Regel dieser Serie</h2>
+    <p style="margin:0;color:var(--muted)">12 Folgen, 108 Kapitel, 211.979 gerenderte Einzelbilder – wo KI hilft und wo deterministischer Code gewinnt:</p>
+    <div class="pipe">
+      <div><span>Stimme (TTS · ElevenLabs / Chatterbox)</span><b>KI-Audio</b></div>
+      <div><span>Wort-Timing für Animationen (Whisper)</span><b>KI-Timing</b></div>
+      <div><span>Texte, Zahlen, Diagramme (HTML/SVG/GSAP)</span><b>100 % Code</b></div>
+      <div><span>Fehlerkorrektur &amp; Neubau</span><b>0 Credits</b></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const slider = document.getElementById('step-slider');
+const out = document.getElementById('step-out');
+const hudStep = document.getElementById('hud-step');
+const hudNoise = document.getElementById('hud-noise');
+const explain = document.getElementById('explain');
+const view = document.getElementById('view');
+const vctx = view.getContext('2d');
+const stripEl = document.getElementById('strip');
+
+let mode = 'gen'; // 'gen' = 100% -> 0%, 'train' = 0% -> 100%
+let timer = null;
+
+// Deterministischer Pseudo-Zufallsgenerator (damit jeder Schritt reproduzierbar bleibt)
+const NOISE_SIZE = 240;
+const noiseGrid = new Uint8ClampedArray(NOISE_SIZE * NOISE_SIZE * 3);
+{
+  let s = 1337;
+  const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < noiseGrid.length; i++) noiseGrid[i] = Math.floor(rnd() * 256);
+}
+
+// Klares Zielmotiv einmal auf Offscreen-Canvas zeichnen („Rote Kaffeetasse auf Holztisch im Morgenlicht“)
+const clean = document.createElement('canvas');
+clean.width = clean.height = NOISE_SIZE;
+{
+  const c = clean.getContext('2d');
+  // Warmes Morgenlicht (Hintergrund)
+  const g = c.createLinearGradient(0, 0, 240, 170);
+  g.addColorStop(0, '#fff7df'); g.addColorStop(1, '#f3e1b6');
+  c.fillStyle = g; c.fillRect(0, 0, 240, 240);
+  // Morgensonne rechts oben
+  c.fillStyle = '#ffd54f';
+  c.beginPath(); c.arc(198, 46, 28, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(255,213,79,.28)';
+  c.beginPath(); c.arc(198, 46, 44, 0, Math.PI * 2); c.fill();
+  // Holztisch
+  c.fillStyle = '#8b5a34'; c.fillRect(0, 168, 240, 72);
+  c.fillStyle = '#6f4424'; c.fillRect(0, 168, 240, 6);
+  // Schatten unter Tasse
+  c.fillStyle = 'rgba(55,28,12,.38)';
+  c.beginPath(); c.ellipse(120, 192, 54, 11, 0, 0, Math.PI * 2); c.fill();
+  // Henkel
+  c.strokeStyle = '#c41e2e'; c.lineWidth = 11;
+  c.beginPath(); c.arc(158, 146, 20, -Math.PI * 0.45, Math.PI * 0.45); c.stroke();
+  // Tassenkörper
+  c.fillStyle = '#d62839';
+  c.beginPath();
+  c.roundRect(76, 108, 84, 80, [8, 8, 24, 24]);
+  c.fill();
+  // Lichtkante & Öffnung
+  c.fillStyle = '#ef4757';
+  c.fillRect(86, 120, 10, 52);
+  c.fillStyle = '#5c2c16';
+  c.beginPath(); c.ellipse(118, 112, 36, 7, 0, 0, Math.PI * 2); c.fill();
+  // Dampf
+  c.strokeStyle = 'rgba(255,255,255,.78)'; c.lineWidth = 4; c.lineCap = 'round';
+  for (const x of [104, 120, 134]) {
+    c.beginPath();
+    c.moveTo(x, 96);
+    c.quadraticCurveTo(x - 6, 80, x + 2, 66);
+    c.stroke();
+  }
+}
+const cleanData = clean.getContext('2d').getImageData(0, 0, NOISE_SIZE, NOISE_SIZE).data;
+
+function noiseAmount(step) {
+  return mode === 'gen' ? (50 - step) / 50 : step / 50;
+}
+
+function drawAt(canvas, step) {
+  const ctx = canvas.getContext('2d');
+  const n = noiseAmount(step); // 1 = reines Rauschen, 0 = fertiges Bild
+  // Blockgröße nimmt mit abnehmendem Rauschen fein ab (grobe Blöcke → klare Kanten)
+  const block = n < 0.04 ? 1 : Math.max(1, Math.round(1 + Math.pow(n, 1.35) * 21));
+  const w = NOISE_SIZE, h = NOISE_SIZE;
+  const img = ctx.createImageData(w, h);
+  const d = img.data;
+  const mix = Math.pow(n, 0.9);
+  for (let by = 0; by < h; by += block) {
+    for (let bx = 0; bx < w; bx += block) {
+      const cx = Math.min(w - 1, bx + (block >> 1));
+      const cy = Math.min(h - 1, by + (block >> 1));
+      const si = (cy * w + cx) * 4;
+      const ni = (Math.floor(by / block) * 37 + Math.floor(bx / block) * 19) % (w * h);
+      const r = cleanData[si] * (1 - mix) + noiseGrid[ni * 3] * mix;
+      const g = cleanData[si + 1] * (1 - mix) + noiseGrid[ni * 3 + 1] * mix;
+      const b = cleanData[si + 2] * (1 - mix) + noiseGrid[ni * 3 + 2] * mix;
+      for (let y = by; y < Math.min(h, by + block); y++) {
+        for (let x = bx; x < Math.min(w, bx + block); x++) {
+          const di = (y * w + x) * 4;
+          d[di] = r; d[di + 1] = g; d[di + 2] = b; d[di + 3] = 255;
+        }
+      }
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+}
+
+function describe(step, pct) {
+  if (mode === 'train') {
+    if (pct === 0) return ['Trainingsbild (0 % Rauschen)', 'Im Training startet das Modell mit einem echten Foto und bekannten Bildtexten.'];
+    if (pct < 40) return ['Leichtes Rauschen dazugegeben', 'Das Netz lernt für jeden Schritt: Welches Rauschen wurde hier gerade addiert?'];
+    if (pct < 85) return ['Stark verrauscht', 'Formen lösen sich auf – das Modell übt, die Struktur trotzdem zurückzurechnen.'];
+    return ['Reines Zufallsrauschen (100 %)', 'Am Ende des Vorwärtsprozesses ist vom Original nichts mehr übrig.'];
+  }
+  if (pct >= 90) return ['Start: reines Zufallsrauschen', 'Noch kein Motiv – nur Zufallszahlen. Ab hier schätzt das Modell Schritt für Schritt das Rauschen weg.'];
+  if (pct >= 60) return ['Grobe Farbflächen entstehen', 'Cross-Attention zieht den Prompt hinein: warmes Licht oben, dunkler Tisch unten, Rot in der Mitte.'];
+  if (pct >= 30) return ['Formen & Licht werden sichtbar', 'Die Silhouette der Tasse und das Morgenlicht zeichnen sich klar ab.'];
+  if (pct > 0) return ['Feine Kanten & Details', 'Henkel, Schatten und Dampf werden scharf – das restliche Rauschen verschwindet.'];
+  return ['Fertiges Bild (0 % Rauschen)', 'Aus dem Latent Space wandelt ein Decoder die Zahlen zurück in sichtbare Pixel.'];
+}
+
+const KEYS = [0, 10, 25, 40, 50];
+stripEl.innerHTML = KEYS.map(k => `<button class="snap" data-step="${k}"><canvas width="240" height="240"></canvas><span>Schritt ${k}</span></button>`).join('');
+
+function renderStrip() {
+  stripEl.querySelectorAll('.snap').forEach(btn => {
+    const k = Number(btn.dataset.step);
+    drawAt(btn.querySelector('canvas'), k);
+    btn.querySelector('span').innerHTML = `Schritt ${k}<br>${Math.round(noiseAmount(k) * 100)} %`;
+  });
+}
+
+function sync(step) {
+  slider.value = String(step);
+  slider.style.setProperty('--attr-min', slider.min);
+  slider.style.setProperty('--attr-max', slider.max);
+  slider.style.setProperty('--control-value', String(step));
+  const pct = Math.round(noiseAmount(step) * 100);
+  slider.setAttribute('aria-valuetext', `Schritt ${step} von 50, ${pct} Prozent Rauschen`);
+  out.textContent = `Schritt ${step} · ${pct} % Rauschen`;
+  hudStep.textContent = `Schritt ${step} / 50`;
+  hudNoise.textContent = `${pct} % Rauschen`;
+  const [title, text] = describe(step, pct);
+  explain.innerHTML = `<b>${title}</b>${text}`;
+  drawAt(view, step);
+  stripEl.querySelectorAll('.snap').forEach(btn => {
+    const k = Number(btn.dataset.step);
+    if (k === step) btn.setAttribute('aria-current', 'step');
+    else btn.removeAttribute('aria-current');
+  });
+}
+
+function stop() {
+  clearInterval(timer); timer = null;
+  document.getElementById('play').textContent = 'Abspielen';
+}
+
+slider.addEventListener('input', () => { stop(); sync(Number(slider.value)); });
+document.getElementById('plus').addEventListener('click', () => { stop(); sync(Math.min(50, Number(slider.value) + 5)); });
+document.getElementById('reset').addEventListener('click', () => { stop(); sync(0); });
+document.getElementById('play').addEventListener('click', () => {
+  if (timer) return stop();
+  if (Number(slider.value) >= 50) sync(0);
+  document.getElementById('play').textContent = 'Pause';
+  timer = setInterval(() => {
+    const next = Number(slider.value) + 1;
+    sync(next);
+    if (next >= 50) stop();
+  }, 95);
+});
+stripEl.querySelectorAll('.snap').forEach(btn => btn.addEventListener('click', () => { stop(); sync(Number(btn.dataset.step)); }));
+
+function setMode(next) {
+  stop();
+  mode = next;
+  document.getElementById('m-gen').setAttribute('aria-pressed', String(mode === 'gen'));
+  document.getElementById('m-train').setAttribute('aria-pressed', String(mode === 'train'));
+  renderStrip();
+  sync(0);
+}
+document.getElementById('m-gen').addEventListener('click', () => setMode('gen'));
+document.getElementById('m-train').addEventListener('click', () => setMode('train'));
+
+renderStrip();
+sync(0);
+</script></body></html>

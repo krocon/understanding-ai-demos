@@ -1,0 +1,5 @@
+{
+  "service": "kettlebird-worker",
+  "port": 7420,
+  "maxRetries": 3
+}
